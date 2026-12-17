@@ -12,6 +12,7 @@ $items = [
     ['label' => __('Student caseload'), 'url' => '#', 'icon' => 'bi-people'],
     ['label' => __('Clinical notes'), 'url' => '#', 'icon' => 'bi-journal-text'],
     ['label' => __('Appointments'), 'url' => '/counselor/appointments', 'icon' => 'bi-calendar-week'],
+    ['label' => __('Manage availability'), 'url' => '/counselor/availability', 'icon' => 'bi-calendar-plus'],
 ];
 ?>
 <div class="d-flex align-items-center gap-2 mb-4">

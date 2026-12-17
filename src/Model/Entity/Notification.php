@@ -61,6 +61,7 @@ class Notification extends Entity
         }
         $student = (string)($data['student'] ?? __('A student'));
         $counselor = (string)($data['counselor'] ?? __('Your counselor'));
+        $other = (string)($data['other'] ?? __('another counselor'));
 
         return match ($this->type) {
             'appointment_requested' => __('{0} requested a session on {1}.', $student, $when),
@@ -72,6 +73,8 @@ class Notification extends Entity
             'appointment_rescheduled' => __('{0} suggested a new time: {1}.', $counselor, $when),
             'proposal_accepted' => __('{0} accepted the new time: {1}.', $student, $when),
             'proposal_declined' => __('{0} declined the new time: {1}.', $student, $when),
+            'referral_offered' => __('{0} asked {1} to take your request.', $counselor, $other),
+            'referral_withdrawn' => __('{0} will keep your request.', $counselor, $other),
             default => '',
         };
     }

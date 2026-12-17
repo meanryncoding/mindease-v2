@@ -9,6 +9,8 @@
  * @var list<\App\Model\Entity\Appointment> $dayAppointments
  * @var \App\Model\Entity\Appointment|null $selected
  * @var array<string, list<array{value: string, label: string}>> $freeSlots
+ * @var \App\Model\Entity\Referral|null $referral
+ * @var list<\App\Model\Entity\User> $colleagues
  * @var iterable<\App\Model\Entity\Appointment> $requests
  * @var string $weekLabel
  * @var string $prevWeek
@@ -125,6 +127,7 @@ $dayTitle = (new DateTime($day))->i18nFormat('EEEE, dd MMMM y');
             $isPending = $a->status === AppointmentStatus::Pending;
             $isPast = $a->requested_start->isPast();
             $isOnline = $a->mode === 'online';
+            $referralOpen = $referral !== null && $referral->status->isOpen();
             $base = '/counselor/appointments/' . $a->id; ?>
             <section class="card-soft h-auto" aria-labelledby="detail-title">
                 <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
@@ -170,7 +173,11 @@ $dayTitle = (new DateTime($day))->i18nFormat('EEEE, dd MMMM y');
                     <div class="alert alert-info py-2 small" role="status"><?= __('Waiting for the student to accept or decline the new time.') ?></div>
                 <?php endif; ?>
 
-                <?php if ($isPending) : ?>
+                <?php if ($isPending && $referralOpen) : ?>
+                    <div class="alert alert-info py-2 small" role="status">
+                        <?= __('This request was passed to {0}. Withdraw the referral if you want to answer it yourself.', h((string)$referral->to_counselor->name)) ?>
+                    </div>
+                <?php elseif ($isPending) : ?>
                     <?php if ($isPast) : ?>
                         <div class="alert alert-warning py-2 small" role="status"><?= __('This time has already passed. You can only decline this request.') ?></div>
                     <?php else : ?>
@@ -235,6 +242,57 @@ $dayTitle = (new DateTime($day))->i18nFormat('EEEE, dd MMMM y');
                             <button type="submit" class="btn btn-outline-secondary w-100"><?= __('Cancel session') ?></button>
                         <?= $this->Form->end() ?>
                     </details>
+                <?php endif; ?>
+
+                <?php if ($referral !== null || ($isPending && !$isPast)) : ?>
+                    <hr>
+                    <h3 class="h6 fw-semibold"><?= __('Refer to a colleague') ?></h3>
+
+                    <?php if ($referral !== null) : ?>
+                        <div class="border rounded-3 p-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <strong><?= __('Referred to {0}', h((string)$referral->to_counselor->name)) ?></strong>
+                                <span class="<?= h($referral->status->chipClass()) ?>"><?= h($referral->status->label()) ?></span>
+                            </div>
+                            <p class="small text-muted mb-1"><?= h($referral->created->i18nFormat('dd MMM y · h:mm a')) ?></p>
+                            <p class="small mb-0"><?= nl2br(h($referral->reason)) ?></p>
+                            <?php if ($referral->counselor_note) : ?>
+                                <p class="small mt-2 mb-0"><strong><?= __('Reply from {0}', h((string)$referral->to_counselor->name)) ?>:</strong> <?= nl2br(h($referral->counselor_note)) ?></p>
+                            <?php endif; ?>
+                            <?php if ($referralOpen) : ?>
+                                <?= $this->Form->postLink(
+                                    __('Withdraw referral'),
+                                    '/counselor/referrals/' . (int)$referral->id . '/withdraw',
+                                    ['class' => 'btn btn-outline-secondary btn-sm mt-2'],
+                                ) ?>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if ($isPending && !$isPast && !$referralOpen) : ?>
+                        <?php if ($colleagues === []) : ?>
+                            <p class="small text-muted mb-0"><?= __('There are no other counselors to refer to.') ?></p>
+                        <?php else : ?>
+                            <details class="action-details">
+                                <summary><?= $referral !== null ? __('Refer again') : __('Suggest a colleague') ?></summary>
+                                <?= $this->Form->create(null, ['url' => $base . '/refer', 'class' => 'mt-2']) ?>
+                                    <p class="small text-muted"><?= __('Your colleague will see this request, the student\'s message and your reason, and can accept or decline. The student is told. You cannot answer the request until your colleague replies or you withdraw the referral.') ?></p>
+                                    <label class="form-label small fw-medium" for="refer_to"><?= __('Counselor') ?></label>
+                                    <select class="form-select mb-2" id="refer_to" name="to_counselor_id" required>
+                                        <option value=""><?= __('Choose a counselor') ?></option>
+                                        <?php foreach ($colleagues as $colleague) : ?>
+                                            <option value="<?= (int)$colleague->id ?>">
+                                                <?= h($colleague->name . ($colleague->specialisation ? ' · ' . $colleague->specialisation : '')) ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <label class="form-label small fw-medium" for="refer_reason"><?= __('Why do you suggest this? (your colleague will read it)') ?></label>
+                                    <textarea class="form-control mb-2" id="refer_reason" name="reason" rows="3" maxlength="500" required></textarea>
+                                    <button type="submit" class="btn btn-outline-secondary w-100"><?= __('Send referral') ?></button>
+                                <?= $this->Form->end() ?>
+                            </details>
+                        <?php endif; ?>
+                    <?php endif; ?>
                 <?php endif; ?>
             </section>
         <?php endif; ?>

@@ -7,7 +7,7 @@
 $current = $this->getRequest()->getPath();
 $items = [
     [__('Overview'), '/student', 'grid-1x2'],
-    [__('Wellness assessment'), '#', 'clipboard2-pulse'],
+    [__('Wellness assessment'), '/student/assessment', 'clipboard2-pulse'],
     [__('Results & progress'), '#', 'graph-up'],
     [__('Counselor feedback'), '#', 'chat-left-text'],
     [__('Support resources'), '#', 'book'],

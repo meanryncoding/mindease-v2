@@ -5,6 +5,7 @@ namespace App\Controller;
 
 use App\Model\Entity\Appointment;
 use App\Model\Enum\AppointmentStatus;
+use App\Model\Enum\ReferralStatus;
 use Cake\Http\Exception\NotFoundException;
 use Cake\I18n\DateTime;
 use DateTimeImmutable;
@@ -100,6 +101,24 @@ class CounselorAppointmentsController extends CounselorBaseController
             $freeSlots = $this->freeSlots();
         }
 
+        // Referral to a colleague: the latest one for this request, and who can be asked.
+        $referral = null;
+        $colleagues = [];
+        if ($selected !== null) {
+            $referral = $this->fetchTable('Referrals')->find()
+                ->contain(['ToCounselors'])
+                ->where(['Referrals.appointment_id' => $selected->id])
+                ->orderBy(['Referrals.id' => 'DESC'])
+                ->first();
+            if ($selected->status === AppointmentStatus::Pending && !$selected->requested_start->isPast()) {
+                $colleagues = $this->fetchTable('Users')->find()
+                    ->where(['role' => 'counselor', 'status' => 'active', 'id !=' => $me])
+                    ->orderBy(['name' => 'ASC'])
+                    ->all()
+                    ->toList();
+            }
+        }
+
         $requests = $Appointments->find()
             ->contain(['Students'])
             ->where([
@@ -123,6 +142,8 @@ class CounselorAppointmentsController extends CounselorBaseController
             'dayAppointments',
             'selected',
             'freeSlots',
+            'referral',
+            'colleagues',
             'requests',
             'weekLabel',
             'prevWeek',
@@ -148,6 +169,12 @@ class CounselorAppointmentsController extends CounselorBaseController
 
         if ($appointment->status !== AppointmentStatus::Pending) {
             $this->notice('error', __('This request has already been answered.'));
+
+            return $this->redirect($this->pageUrl($appointment));
+        }
+
+        if ($this->hasOpenReferral($appointment)) {
+            $this->notice('error', __('This request has been passed to a colleague. Withdraw the referral first.'));
 
             return $this->redirect($this->pageUrl($appointment));
         }
@@ -188,6 +215,12 @@ class CounselorAppointmentsController extends CounselorBaseController
 
         if ($appointment->status !== AppointmentStatus::Pending) {
             $this->notice('error', __('This request has already been answered.'));
+
+            return $this->redirect($this->pageUrl($appointment));
+        }
+
+        if ($this->hasOpenReferral($appointment)) {
+            $this->notice('error', __('This request has been passed to a colleague. Withdraw the referral first.'));
 
             return $this->redirect($this->pageUrl($appointment));
         }
@@ -277,6 +310,12 @@ class CounselorAppointmentsController extends CounselorBaseController
             return $this->redirect($this->pageUrl($appointment));
         }
 
+        if ($this->hasOpenReferral($appointment)) {
+            $this->notice('error', __('This request has been passed to a colleague. Withdraw the referral first.'));
+
+            return $this->redirect($this->pageUrl($appointment));
+        }
+
         $note = $this->cleanNote($this->request->getData('decision_note'));
         $appointment->status = AppointmentStatus::Rejected;
         $appointment->decision_note = $note;
@@ -316,6 +355,14 @@ class CounselorAppointmentsController extends CounselorBaseController
         }
 
         return $this->redirect($this->pageUrl($appointment));
+    }
+
+    /** True while a colleague has been asked to take this request and has not answered yet. */
+    private function hasOpenReferral(Appointment $appointment): bool
+    {
+        return $this->fetchTable('Referrals')->find()
+            ->where(['appointment_id' => $appointment->id, 'status' => ReferralStatus::Pending->value])
+            ->count() > 0;
     }
 
     /** Load one of this counselor's appointments (404 if it belongs to someone else). */

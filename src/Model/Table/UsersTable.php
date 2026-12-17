@@ -44,18 +44,18 @@ class UsersTable extends Table
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
-        
-           // Appointments, availability slots and notifications
-           $this->hasMany('StudentAppointments', [
-               'className' => 'Appointments',
-               'foreignKey' => 'student_id',
-           ]);
-           $this->hasMany('CounselorAppointments', [
-               'className' => 'Appointments',
-               'foreignKey' => 'counselor_id',
-           ]);
-           $this->hasMany('CounselorAvailability', ['foreignKey' => 'counselor_id']);
-           $this->hasMany('Notifications', ['foreignKey' => 'user_id']);
+
+        // Appointments, availability slots and notifications
+        $this->hasMany('StudentAppointments', [
+            'className' => 'Appointments',
+            'foreignKey' => 'student_id',
+        ]);
+        $this->hasMany('CounselorAppointments', [
+            'className' => 'Appointments',
+            'foreignKey' => 'counselor_id',
+        ]);
+        $this->hasMany('CounselorAvailability', ['foreignKey' => 'counselor_id']);
+        $this->hasMany('Notifications', ['foreignKey' => 'user_id']);
     }
 
     /**
@@ -117,6 +117,104 @@ class UsersTable extends Table
             ->scalar('specialisation')
             ->maxLength('specialisation', 100)
             ->allowEmptyString('specialisation');
+
+        return $validator;
+    }
+
+    /**
+     * Rules for the student registration form (Process 1.0, Register Users).
+     *
+     * Used with newEntity($data, ['validate' => 'registerStudent']).
+     *
+     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @return \Cake\Validation\Validator
+     */
+    public function validationRegisterStudent(Validator $validator): Validator
+    {
+        $validator = $this->signUpRules($validator);
+
+        $validator
+            ->requirePresence('student_id', 'create', __('Please enter your student ID.'))
+            ->notEmptyString('student_id', __('Please enter your student ID.'))
+            ->regex('student_id', '/^\d{10}$/', __('Student ID must be 10 digits, for example 2024123456.'))
+            ->add('student_id', 'unique', [
+                'rule' => 'validateUnique',
+                'provider' => 'table',
+                'message' => __('This student ID is already registered.'),
+            ]);
+
+        $validator
+            ->requirePresence('faculty', 'create', __('Please enter your faculty.'))
+            ->notEmptyString('faculty', __('Please enter your faculty.'));
+
+        $validator
+            ->requirePresence('program', 'create', __('Please enter your program.'))
+            ->notEmptyString('program', __('Please enter your program.'));
+
+        $validator
+            ->requirePresence('year_of_study', 'create', __('Please choose your year of study.'))
+            ->notEmptyString('year_of_study', __('Please choose your year of study.'))
+            ->range('year_of_study', [1, 8], __('Please choose your year of study.'));
+
+        return $validator;
+    }
+
+    /**
+     * Rules for the counselor registration form. The invitation code is checked in the controller.
+     *
+     * Used with newEntity($data, ['validate' => 'registerCounselor']).
+     *
+     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @return \Cake\Validation\Validator
+     */
+    public function validationRegisterCounselor(Validator $validator): Validator
+    {
+        $validator = $this->signUpRules($validator);
+
+        $validator
+            ->requirePresence('specialisation', 'create', __('Please enter your specialisation.'))
+            ->notEmptyString('specialisation', __('Please enter your specialisation.'));
+
+        return $validator;
+    }
+
+    /**
+     * Rules both registration forms share: a name, a new email address and a confirmed password.
+     *
+     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @return \Cake\Validation\Validator
+     */
+    private function signUpRules(Validator $validator): Validator
+    {
+        $validator = $this->validationDefault($validator);
+
+        // The default email rules are replaced by the same rules with friendlier messages.
+        $validator->remove('email', 'email');
+        $validator->remove('email', 'unique');
+
+        $validator
+            ->requirePresence('name', 'create', __('Please enter your full name.'))
+            ->notEmptyString('name', __('Please enter your full name.'));
+
+        $validator
+            ->requirePresence('email', 'create', __('Please enter your email address.'))
+            ->notEmptyString('email', __('Please enter your email address.'))
+            ->email('email', false, __('Please enter a valid email address.'))
+            ->add('email', 'unique', [
+                'rule' => 'validateUnique',
+                'provider' => 'table',
+                'message' => __('This email address is already registered.'),
+            ]);
+
+        $validator
+            ->requirePresence('password', 'create', __('Please enter a password.'))
+            ->notEmptyString('password', __('Please enter a password.'))
+            ->minLength('password', 8, __('Password must be at least 8 characters.'));
+
+        $validator
+            ->requirePresence('password_confirm', 'create', __('Please repeat the password.'))
+            ->notEmptyString('password_confirm', __('Please repeat the password.'))
+            ->sameAs('password_confirm', 'password', __('The two passwords do not match.'));
 
         return $validator;
     }

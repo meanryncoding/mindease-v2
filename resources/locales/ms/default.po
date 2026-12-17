@@ -511,27 +511,6 @@ msgstr "Portal kaunselor"
 msgid "Care overview"
 msgstr "Gambaran penjagaan"
 
-msgid "Student caseload"
-msgstr "Senarai pelajar"
-
-msgid "Clinical notes"
-msgstr "Nota klinikal"
-
-msgid "Appointments"
-msgstr "Temu janji"
-
-msgid "Counselor workspace"
-msgstr "Ruang kerja kaunselor"
-
-msgid "Main navigation"
-msgstr "Navigasi utama"
-
-msgid "Records are confidential"
-msgstr "Rekod adalah sulit"
-
-msgid "Open a student record only when it is needed for their care."
-msgstr "Buka rekod pelajar hanya apabila perlu untuk penjagaan mereka."
-
 msgid "Accepted"
 msgstr "Diterima"
 
@@ -616,6 +595,9 @@ msgstr "Peringatan kerahsiaan"
 msgid "Student information is shared only for care purposes. Every record you open may be logged."
 msgstr "Maklumat pelajar dikongsi untuk tujuan penjagaan sahaja. Setiap rekod yang anda buka mungkin direkodkan."
 
+msgid "Appointments"
+msgstr "Temu janji"
+
 msgid "Answer new requests and see your week at a glance."
 msgstr "Jawab permohonan baharu dan lihat minggu anda sepintas lalu."
 
@@ -676,6 +658,9 @@ msgstr "Temu janji ini telah dibatalkan. Masa ini tersedia semula untuk pelajar 
 msgid "Waiting for the student to accept or decline the new time."
 msgstr "Menunggu pelajar menerima atau menolak masa baharu."
 
+msgid "This request was passed to {0}. Withdraw the referral if you want to answer it yourself."
+msgstr "Permohonan ini diserahkan kepada {0}. Tarik balik rujukan jika anda mahu menjawabnya sendiri."
+
 msgid "This time has already passed. You can only decline this request."
 msgstr "Masa ini telah berlalu. Anda hanya boleh menolak permohonan ini."
 
@@ -724,8 +709,44 @@ msgstr "Sebab untuk pelajar (pilihan)"
 msgid "Cancel session"
 msgstr "Batalkan sesi"
 
+msgid "Refer to a colleague"
+msgstr "Rujuk kepada rakan sekerja"
+
+msgid "Referred to {0}"
+msgstr "Dirujuk kepada {0}"
+
+msgid "Reply from {0}"
+msgstr "Jawapan daripada {0}"
+
+msgid "Withdraw referral"
+msgstr "Tarik balik rujukan"
+
+msgid "There are no other counselors to refer to."
+msgstr "Tiada kaunselor lain untuk dirujuk."
+
+msgid "Refer again"
+msgstr "Rujuk semula"
+
+msgid "Suggest a colleague"
+msgstr "Cadangkan rakan sekerja"
+
+msgid "Your colleague will see this request, the student's message and your reason, and can accept or decline. The student is told. You cannot answer the request until your colleague replies or you withdraw the referral."
+msgstr "Rakan sekerja anda akan melihat permohonan ini, mesej pelajar dan sebab anda, dan boleh menerima atau menolak. Pelajar dimaklumkan. Anda tidak boleh menjawab permohonan ini sehingga rakan sekerja membalas atau anda menarik balik rujukan."
+
+msgid "Choose a counselor"
+msgstr "Pilih kaunselor"
+
+msgid "Why do you suggest this? (your colleague will read it)"
+msgstr "Mengapa anda mencadangkan ini? (rakan sekerja anda akan membacanya)"
+
+msgid "Send referral"
+msgstr "Hantar rujukan"
+
 msgid "This request has already been answered."
 msgstr "Permohonan ini sudah dijawab."
+
+msgid "This request has been passed to a colleague. Withdraw the referral first."
+msgstr "Permohonan ini telah diserahkan kepada rakan sekerja. Tarik balik rujukan dahulu."
 
 msgid "This time has already passed. Please decline the request."
 msgstr "Masa ini telah berlalu. Sila tolak permohonan ini."
@@ -781,6 +802,9 @@ msgstr "Seorang pelajar"
 msgid "Your counselor"
 msgstr "Kaunselor anda"
 
+msgid "another counselor"
+msgstr "kaunselor lain"
+
 msgid "{0} requested a session on {1}."
 msgstr "{0} memohon sesi pada {1}."
 
@@ -804,6 +828,12 @@ msgstr "{0} menerima masa baharu: {1}."
 
 msgid "{0} declined the new time: {1}."
 msgstr "{0} menolak masa baharu: {1}."
+
+msgid "{0} asked {1} to take your request."
+msgstr "{0} meminta {1} mengambil permohonan anda."
+
+msgid "{0} will keep your request."
+msgstr "{0} akan menyimpan permohonan anda."
 
 msgid "Updates for you"
 msgstr "Kemas kini untuk anda"
@@ -829,6 +859,201 @@ msgstr "Anda belum ada notifikasi."
 msgid "Updates about your appointments."
 msgstr "Kemas kini tentang temu janji anda."
 
+msgid "Please choose a start and end date."
+msgstr "Sila pilih tarikh mula dan tarikh akhir."
+
+msgid "The first date cannot be in the past."
+msgstr "Tarikh pertama tidak boleh pada masa lalu."
+
+msgid "The last date must be the same as or after the first date."
+msgstr "Tarikh terakhir mesti sama dengan atau selepas tarikh pertama."
+
+msgid "Please add at most {0} days at a time."
+msgstr "Sila tambah paling banyak {0} hari pada satu masa."
+
+msgid "Please choose at least one weekday."
+msgstr "Sila pilih sekurang-kurangnya satu hari bekerja."
+
+msgid "Please choose a start and end time."
+msgstr "Sila pilih masa mula dan masa tamat."
+
+msgid "Times must be between 7:00 AM and 8:00 PM."
+msgstr "Masa mesti antara 7:00 pagi dan 8:00 malam."
+
+msgid "The end time must leave room for a {0} minute session."
+msgstr "Masa tamat mesti memberi ruang untuk sesi {0} minit."
+
+msgid "No new times fit those choices."
+msgstr "Tiada masa baharu yang sesuai dengan pilihan itu."
+
+msgid "That would add more than {0} times. Please choose fewer days or hours."
+msgstr "Itu akan menambah lebih daripada {0} masa. Sila pilih lebih sedikit hari atau jam."
+
+msgid "Those times are already in your list."
+msgstr "Masa itu sudah ada dalam senarai anda."
+
+msgid "{0} open times added."
+msgstr "{0} masa terbuka ditambah."
+
+msgid "{0} were already in your list."
+msgstr "{0} sudah ada dalam senarai anda."
+
+msgid "The time was removed."
+msgstr "Masa itu telah dibuang."
+
+msgid "This time is booked or held for a student, so it cannot be removed. Cancel or answer the appointment first."
+msgstr "Masa ini telah ditempah atau ditahan untuk pelajar, jadi tidak boleh dibuang. Batalkan atau jawab temu janji itu dahulu."
+
+msgid "This time has already passed."
+msgstr "Masa ini telah berlalu."
+
+msgid "Please choose a day."
+msgstr "Sila pilih satu hari."
+
+msgid "There were no open times to remove on that day."
+msgstr "Tiada masa terbuka untuk dibuang pada hari itu."
+
+msgid "{0} open times removed."
+msgstr "{0} masa terbuka dibuang."
+
+msgid "{0} booked or held times were kept."
+msgstr "{0} masa ditempah atau ditahan dikekalkan."
+
+msgid "Manage availability"
+msgstr "Urus ketersediaan"
+
+msgid "Open"
+msgstr "Terbuka"
+
+msgid "Booked"
+msgstr "Ditempah"
+
+msgid "Held for a suggested time"
+msgstr "Ditahan untuk masa yang dicadangkan"
+
+msgid "Passed"
+msgstr "Telah berlalu"
+
+msgid "Monday"
+msgstr "Isnin"
+
+msgid "Tuesday"
+msgstr "Selasa"
+
+msgid "Wednesday"
+msgstr "Rabu"
+
+msgid "Thursday"
+msgstr "Khamis"
+
+msgid "Friday"
+msgstr "Jumaat"
+
+msgid "Choose when students can book you. All times are in Malaysia Time (MYT, UTC+8)."
+msgstr "Pilih bila pelajar boleh menempah anda. Semua masa dalam Waktu Malaysia (MYT, UTC+8)."
+
+msgid "{0} open times ahead"
+msgstr "{0} masa terbuka akan datang"
+
+msgid "Your times this week"
+msgstr "Masa anda minggu ini"
+
+msgid "{0} open"
+msgstr "{0} terbuka"
+
+msgid "Remove"
+msgstr "Buang"
+
+msgid "Remove the time {0}"
+msgstr "Buang masa {0}"
+
+msgid "Remove all open times on this day"
+msgstr "Buang semua masa terbuka pada hari ini"
+
+msgid "Booked times stay. Students will no longer see the open times."
+msgstr "Masa yang ditempah kekal. Pelajar tidak lagi akan melihat masa terbuka itu."
+
+msgid "Remove open times"
+msgstr "Buang masa terbuka"
+
+msgid "No times on this day."
+msgstr "Tiada masa pada hari ini."
+
+msgid "Add open times"
+msgstr "Tambah masa terbuka"
+
+msgid "Sessions last 50 minutes and start every hour. For example, 9:00 AM to 12:00 PM gives 9:00, 10:00 and 11:00."
+msgstr "Setiap sesi 50 minit dan bermula setiap jam. Contohnya, 9:00 pagi hingga 12:00 tengah hari memberi 9:00, 10:00 dan 11:00."
+
+msgid "First date"
+msgstr "Tarikh pertama"
+
+msgid "Last date"
+msgstr "Tarikh terakhir"
+
+msgid "On these days"
+msgstr "Pada hari-hari ini"
+
+msgid "From time"
+msgstr "Dari masa"
+
+msgid "Until time"
+msgstr "Hingga masa"
+
+msgid "Add times"
+msgstr "Tambah masa"
+
+msgid "Times you already have are skipped, and times that have passed are never added."
+msgstr "Masa yang anda sudah ada dilangkau, dan masa yang telah berlalu tidak akan ditambah."
+
+msgid "Student caseload"
+msgstr "Senarai pelajar"
+
+msgid "Clinical notes"
+msgstr "Nota klinikal"
+
+msgid "Counselor workspace"
+msgstr "Ruang kerja kaunselor"
+
+msgid "Main navigation"
+msgstr "Navigasi utama"
+
+msgid "Records are confidential"
+msgstr "Rekod adalah sulit"
+
+msgid "Open a student record only when it is needed for their care."
+msgstr "Buka rekod pelajar hanya apabila perlu untuk penjagaan mereka."
+
+msgid "You can only refer a pending request whose time has not passed."
+msgstr "Anda hanya boleh merujuk permohonan menunggu yang masanya belum berlalu."
+
+msgid "Please choose another counselor."
+msgstr "Sila pilih kaunselor lain."
+
+msgid "This request has already been passed to a colleague."
+msgstr "Permohonan ini sudah diserahkan kepada rakan sekerja."
+
+msgid "This request was changed meanwhile. Please check it again."
+msgstr "Permohonan ini telah berubah. Sila semak semula."
+
+msgid "The request was passed to {0}. You will be told when they answer."
+msgstr "Permohonan diserahkan kepada {0}. Anda akan dimaklumkan apabila mereka menjawab."
+
+msgid "This referral has already been answered."
+msgstr "Rujukan ini sudah dijawab."
+
+msgid "The referral was withdrawn. The request is yours again."
+msgstr "Rujukan ditarik balik. Permohonan itu kembali kepada anda."
+
+msgid "Waiting for the colleague"
+msgstr "Menunggu rakan sekerja"
+
+msgid "Withdrawn"
+msgstr "Ditarik balik"
+
+msgid "Please tell the student why you suggest this."
+msgstr "Sila beritahu pelajar mengapa anda mencadangkan ini."
+
 msgid "New appointment request"
 msgstr "Permohonan temu janji baharu"
 
@@ -847,3 +1072,315 @@ msgstr "Masa baharu diterima"
 msgid "New time declined"
 msgstr "Masa baharu ditolak"
 
+msgid "A counselor suggests another counselor"
+msgstr "Seorang kaunselor mencadangkan kaunselor lain"
+
+msgid "Referral withdrawn"
+msgstr "Rujukan ditarik balik"
+
+msgid "Your request was passed to a colleague"
+msgstr "Permohonan anda diserahkan kepada rakan sekerja"
+
+msgid "Your counselor will keep your request"
+msgstr "Kaunselor anda akan menyimpan permohonan anda"
+
+# Assessment pages: new labels (December 2026)
+msgid "10 questions"
+msgstr "10 soalan"
+
+msgid "About 2 minutes"
+msgstr "Kira-kira 2 minit"
+
+msgid "Only you see your result"
+msgstr "Hanya anda yang melihat keputusan anda"
+
+msgid "Your progress"
+msgstr "Kemajuan anda"
+
+msgid "What you can do next"
+msgstr "Apa yang boleh anda lakukan seterusnya"
+
+msgid "Talk to a PPK counselor"
+msgstr "Berbual dengan kaunselor PPK"
+
+msgid "See how things change"
+msgstr "Lihat perubahan dari semasa ke semasa"
+
+msgid "Your sessions and updates"
+msgstr "Sesi dan makluman anda"
+
+
+# Registration (student and counselor)
+msgid "Create your account"
+msgstr "Cipta akaun anda"
+
+msgid "Register as a UiTM student to take a private self-assessment and book a counselor."
+msgstr "Daftar sebagai pelajar UiTM untuk membuat penilaian kendiri yang peribadi dan menempah sesi dengan kaunselor."
+
+msgid "Full name"
+msgstr "Nama penuh"
+
+msgid "Student ID"
+msgstr "ID pelajar"
+
+msgid "Year of study"
+msgstr "Tahun pengajian"
+
+msgid "Choose"
+msgstr "Pilih"
+
+msgid "Year {0}"
+msgstr "Tahun {0}"
+
+msgid "Faculty"
+msgstr "Fakulti"
+
+msgid "Program"
+msgstr "Program"
+
+msgid "Confirm password"
+msgstr "Sahkan kata laluan"
+
+msgid "Create account"
+msgstr "Cipta akaun"
+
+msgid "Already have an account?"
+msgstr "Sudah ada akaun?"
+
+msgid "PPK counselor?"
+msgstr "Kaunselor PPK?"
+
+msgid "Register with your invitation code"
+msgstr "Daftar dengan kod jemputan anda"
+
+msgid "Sorry, we could not create your account. Please try again."
+msgstr "Maaf, akaun anda tidak dapat dicipta. Sila cuba lagi."
+
+msgid "Counselor registration"
+msgstr "Pendaftaran kaunselor"
+
+msgid "PPK counselors register with the invitation code given by PPK."
+msgstr "Kaunselor PPK mendaftar menggunakan kod jemputan yang diberikan oleh PPK."
+
+msgid "Specialisation"
+msgstr "Kepakaran"
+
+msgid "Invitation code"
+msgstr "Kod jemputan"
+
+msgid "Registering as a student?"
+msgstr "Mendaftar sebagai pelajar?"
+
+msgid "Create a student account"
+msgstr "Cipta akaun pelajar"
+
+msgid "Your account has been created. You can sign in now."
+msgstr "Akaun anda telah dicipta. Anda boleh log masuk sekarang."
+
+msgid "New student?"
+msgstr "Pelajar baharu?"
+
+msgid "Create an account"
+msgstr "Cipta akaun"
+
+msgid "Please enter your full name."
+msgstr "Sila masukkan nama penuh anda."
+
+msgid "Please enter your email address."
+msgstr "Sila masukkan alamat e-mel anda."
+
+msgid "Please enter a valid email address."
+msgstr "Sila masukkan alamat e-mel yang sah."
+
+msgid "This email address is already registered."
+msgstr "Alamat e-mel ini sudah didaftarkan."
+
+msgid "Please enter a password."
+msgstr "Sila masukkan kata laluan."
+
+msgid "Password must be at least 8 characters."
+msgstr "Kata laluan mestilah sekurang-kurangnya 8 aksara."
+
+msgid "Please repeat the password."
+msgstr "Sila ulang kata laluan."
+
+msgid "The two passwords do not match."
+msgstr "Kedua-dua kata laluan tidak sepadan."
+
+msgid "Please enter your student ID."
+msgstr "Sila masukkan ID pelajar anda."
+
+msgid "Student ID must be 10 digits, for example 2024123456."
+msgstr "ID pelajar mestilah 10 digit, contohnya 2024123456."
+
+msgid "This student ID is already registered."
+msgstr "ID pelajar ini sudah didaftarkan."
+
+msgid "Please enter your faculty."
+msgstr "Sila masukkan fakulti anda."
+
+msgid "Please enter your program."
+msgstr "Sila masukkan program anda."
+
+msgid "Please choose your year of study."
+msgstr "Sila pilih tahun pengajian anda."
+
+msgid "Please enter your specialisation."
+msgstr "Sila masukkan kepakaran anda."
+
+msgid "The invitation code is not correct. Please ask PPK for the code."
+msgstr "Kod jemputan tidak betul. Sila dapatkan kod daripada PPK."
+
+
+# Assessment answer choices (December 2026)
+msgid "Not at all"
+msgstr "Tidak langsung"
+
+msgid "Several days"
+msgstr "Beberapa hari"
+
+msgid "More than half the days"
+msgstr "Lebih separuh daripada hari"
+
+msgid "Nearly every day"
+msgstr "Hampir setiap hari"
+
+msgid "Never"
+msgstr "Tidak pernah"
+
+msgid "Almost never"
+msgstr "Hampir tidak pernah"
+
+msgid "Sometimes"
+msgstr "Kadang-kadang"
+
+msgid "Fairly often"
+msgstr "Agak kerap"
+
+msgid "Very often"
+msgstr "Sangat kerap"
+
+
+# Assessment pages: remaining text (December 2026)
+msgid "10 short questions, about 2 minutes. There are no right or wrong answers. This is a self-check, not a diagnosis."
+msgstr "10 soalan ringkas, kira-kira 2 minit. Tiada jawapan betul atau salah. Ini ialah semakan kendiri, bukan diagnosis."
+
+msgid "Your last result"
+msgstr "Keputusan terakhir anda"
+
+msgid "View"
+msgstr "Lihat"
+
+msgid "Part 1: Mood and worry"
+msgstr "Bahagian 1: Emosi dan kebimbangan"
+
+msgid "Over the last 2 weeks, how often have you been bothered by the following?"
+msgstr "Dalam 2 minggu yang lalu, berapa kerap anda terganggu oleh perkara berikut?"
+
+msgid "Part 2: Stress"
+msgstr "Bahagian 2: Tekanan"
+
+msgid "In the last month, how often have you felt or thought this way?"
+msgstr "Dalam sebulan yang lalu, berapa kerap anda berasa atau berfikir begini?"
+
+msgid "Part 3: Support"
+msgstr "Bahagian 3: Sokongan"
+
+msgid "One last question about the people around you."
+msgstr "Satu soalan terakhir tentang orang di sekeliling anda."
+
+msgid "optional"
+msgstr "pilihan"
+
+msgid "Choose an answer"
+msgstr "Pilih jawapan"
+
+msgid "See my result"
+msgstr "Lihat keputusan saya"
+
+msgid "Back to dashboard"
+msgstr "Kembali ke papan pemuka"
+
+msgid "Need to talk to someone right now? In an emergency call 999. You can also call Befrienders KL at 03-7627 2929 (24 hours)."
+msgstr "Perlu bercakap dengan seseorang sekarang? Dalam kecemasan, hubungi 999. Anda juga boleh menghubungi Befrienders KL di 03-7627 2929 (24 jam)."
+
+msgid "Please answer every question before you continue."
+msgstr "Sila jawab semua soalan sebelum meneruskan."
+
+msgid "The assessment is not available right now."
+msgstr "Penilaian ini tidak tersedia buat masa ini."
+
+msgid "Your result"
+msgstr "Keputusan anda"
+
+msgid "Overall level"
+msgstr "Tahap keseluruhan"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Low"
+msgstr "Rendah"
+
+msgid "Mild"
+msgstr "Ringan"
+
+msgid "Moderate"
+msgstr "Sederhana"
+
+msgid "Severe"
+msgstr "Teruk"
+
+msgid "High"
+msgstr "Tinggi"
+
+msgid "Things look steady right now. Keep doing what helps you, and come back to check in whenever you like."
+msgstr "Keadaan anda kelihatan stabil buat masa ini. Teruskan apa yang membantu anda, dan kembali membuat semakan bila-bila masa."
+
+msgid "You show some signs of strain. Small steps such as rest, short breaks and talking to someone you trust can help. A counselor is also here if you want support."
+msgstr "Anda menunjukkan beberapa tanda tekanan. Langkah kecil seperti berehat, mengambil rehat pendek dan berbual dengan orang yang anda percayai boleh membantu. Kaunselor juga sedia membantu jika anda mahukan sokongan."
+
+msgid "Your answers suggest you are carrying a lot. We encourage you to talk to a counselor."
+msgstr "Jawapan anda menunjukkan anda sedang memikul banyak beban. Kami menggalakkan anda berbual dengan kaunselor."
+
+msgid "Your answers suggest you are going through a hard time. We strongly encourage you to talk to a counselor soon."
+msgstr "Jawapan anda menunjukkan anda sedang melalui masa yang sukar. Kami sangat menggalakkan anda berbual dengan kaunselor secepat mungkin."
+
+msgid "You said you do not often have someone to talk to when you feel down. A counselor can be that person."
+msgstr "Anda menyatakan anda jarang ada orang untuk berbual apabila berasa sedih. Kaunselor boleh menjadi orang itu."
+
+msgid "You are not alone"
+msgstr "Anda tidak keseorangan"
+
+msgid "You said you have had thoughts of hurting yourself or of being better off gone. Thank you for being honest. Help is available right now, and you do not have to face this alone."
+msgstr "Anda menyatakan anda pernah terfikir untuk mencederakan diri atau lebih baik jika tiada lagi. Terima kasih kerana berterus terang. Bantuan tersedia sekarang, dan anda tidak perlu menghadapinya seorang diri."
+
+msgid "Emergency: call 999"
+msgstr "Kecemasan: hubungi 999"
+
+msgid "Befrienders KL: 03-7627 2929 (24 hours)"
+msgstr "Befrienders KL: 03-7627 2929 (24 jam)"
+
+msgid "Talian Kasih: 15999 (24 hours)"
+msgstr "Talian Kasih: 15999 (24 jam)"
+
+msgid "Talian HEAL: 15555 (8 am to midnight, daily)"
+msgstr "Talian HEAL: 15555 (8 pagi hingga tengah malam, setiap hari)"
+
+msgid "Mood and worry"
+msgstr "Emosi dan kebimbangan"
+
+msgid "Low mood"
+msgstr "Emosi rendah"
+
+msgid "Worry"
+msgstr "Kebimbangan"
+
+msgid "Stress"
+msgstr "Tekanan"
+
+msgid "Take the assessment again"
+msgstr "Ambil penilaian sekali lagi"
+
+msgid "This is a self-check based on adapted questionnaires. It is not a diagnosis. Only a trained professional can tell you more."
+msgstr "Ini ialah semakan kendiri berdasarkan soal selidik yang diadaptasi. Ia bukan diagnosis. Hanya profesional terlatih boleh memberi penjelasan lanjut."

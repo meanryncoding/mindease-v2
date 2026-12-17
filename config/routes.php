@@ -57,7 +57,14 @@ return function (RouteBuilder $routes): void {
          */
         $builder->connect('/', ['controller' => 'Users', 'action' => 'login']);
         $builder->connect('/logout', ['controller' => 'Users', 'action' => 'logout']);
+        $builder->connect('/register', ['controller' => 'Users', 'action' => 'register']);
+        $builder->connect('/register/counselor', ['controller' => 'Users', 'action' => 'registerCounselor']);
         $builder->connect('/student', ['controller' => 'Dashboard', 'action' => 'student']);
+        // Student wellness assessment
+        $builder->connect('/student/assessment', ['controller' => 'Assessments', 'action' => 'take']);
+        $builder->connect('/student/assessment/{id}', ['controller' => 'Assessments', 'action' => 'result'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '\d+']);
         $builder->connect('/counselor', ['controller' => 'Counselor', 'action' => 'overview']);
         $builder->connect('/admin', ['controller' => 'Dashboard', 'action' => 'admin']);
 
@@ -93,6 +100,22 @@ return function (RouteBuilder $routes): void {
                 ->setPass(['id'])
                 ->setPatterns(['id' => '\d+']);
         }
+
+        // Counselor referrals
+        $builder->connect('/counselor/appointments/{id}/refer', ['controller' => 'CounselorReferrals', 'action' => 'refer'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '\\d+']);
+        $builder->connect('/counselor/referrals/{id}/withdraw', ['controller' => 'CounselorReferrals', 'action' => 'withdraw'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '\\d+']);
+
+        // Counselor availability
+        $builder->connect('/counselor/availability', ['controller' => 'CounselorAvailability', 'action' => 'index']);
+        $builder->connect('/counselor/availability/add', ['controller' => 'CounselorAvailability', 'action' => 'add']);
+        $builder->connect('/counselor/availability/clear-day', ['controller' => 'CounselorAvailability', 'action' => 'clearDay']);
+        $builder->connect('/counselor/availability/{id}/remove', ['controller' => 'CounselorAvailability', 'action' => 'remove'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '\\d+']);
 
         // Notifications (students and counselors)
         $builder->connect('/notifications', ['controller' => 'Notifications', 'action' => 'index']);
