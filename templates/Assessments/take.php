@@ -41,16 +41,16 @@ $chosen = function (string $code) use ($old): string {
 <style>
     .as-hero {
         position: relative; overflow: hidden; border-radius: 1.1rem; padding: 1.25rem 1.4rem;
-        background: linear-gradient(135deg, rgba(111, 76, 168, .14), rgba(111, 76, 168, .04));
-        border: 1px solid rgba(111, 76, 168, .18);
+        background: linear-gradient(135deg, rgba(83, 117, 104, .14), rgba(83, 117, 104, .04));
+        border: 1px solid rgba(83, 117, 104, .18);
     }
     .as-hero::after {
         content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px;
-        border-radius: 50%; background: rgba(111, 76, 168, .08);
+        border-radius: 50%; background: rgba(83, 117, 104, .08);
     }
     .as-hero-icon {
         width: 2.5rem; height: 2.5rem; border-radius: .8rem; display: inline-flex; align-items: center; justify-content: center;
-        background: #5b3f8c; color: #fff; font-size: 1.1rem; flex-shrink: 0;
+        background: #537568; color: #fff; font-size: 1.1rem; flex-shrink: 0;
     }
     .as-chip {
         display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .65rem; border-radius: 999px;
@@ -59,10 +59,10 @@ $chosen = function (string $code) use ($old): string {
     .as-progress {
         position: sticky; top: .75rem; z-index: 5; padding: .55rem 1rem; margin-bottom: 1rem; font-size: .8rem;
         border-radius: 1rem; border: 1px solid var(--bs-border-color); background: var(--bs-body-bg);
-        box-shadow: 0 6px 18px rgba(31, 22, 51, .06);
+        box-shadow: 0 6px 18px rgba(41, 61, 53, .06);
     }
     .as-progress-track { height: .4rem; border-radius: 999px; background: var(--bs-secondary-bg); overflow: hidden; }
-    .as-progress-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #8a6cc4, #5b3f8c); transition: width .3s ease; }
+    .as-progress-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #86a597, #537568); transition: width .3s ease; }
     .as-part {
         border-radius: 1.25rem; border: 1px solid var(--bs-border-color); background: var(--bs-body-bg);
         padding: 1.1rem 1.25rem; margin-bottom: 1rem;
@@ -70,7 +70,7 @@ $chosen = function (string $code) use ($old): string {
     .as-part-head { display: flex; gap: .7rem; align-items: center; margin-bottom: .9rem; }
     .as-part-icon {
         width: 2rem; height: 2rem; border-radius: .6rem; display: inline-flex; align-items: center; justify-content: center;
-        background: rgba(111, 76, 168, .12); color: #6f4ca8; font-size: .95rem; flex-shrink: 0;
+        background: rgba(83, 117, 104, .12); color: #456258; font-size: .95rem; flex-shrink: 0;
     }
     .as-q { padding: .75rem 0; border-top: 1px dashed var(--bs-border-color); }
     .as-part-head + .as-q { border-top: 0; padding-top: 0; }
@@ -80,7 +80,7 @@ $chosen = function (string $code) use ($old): string {
         font-size: .7rem; font-weight: 600; background: var(--bs-secondary-bg); color: var(--bs-secondary-color); flex-shrink: 0;
         transition: background .2s, color .2s;
     }
-    .as-q.is-done .as-num { background: #5b3f8c; color: #fff; }
+    .as-q.is-done .as-num { background: #537568; color: #fff; }
     .as-options { display: grid; gap: .4rem; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); padding-left: 1.95rem; }
     .as-options .btn {
         border-radius: .6rem; padding: .35rem .4rem; font-size: .78rem; line-height: 1.2; height: 100%;
@@ -88,11 +88,11 @@ $chosen = function (string $code) use ($old): string {
         border: 1px solid var(--bs-border-color); color: var(--bs-body-color); background: var(--bs-body-bg);
         transition: all .15s ease;
     }
-    .as-options .btn:hover { border-color: #8a6cc4; background: rgba(111, 76, 168, .06); }
+    .as-options .btn:hover { border-color: #86a597; background: rgba(83, 117, 104, .06); }
     .as-options .btn-check:checked + .btn {
-        background: #5b3f8c; border-color: #5b3f8c; color: #fff; box-shadow: 0 3px 8px rgba(91, 63, 140, .22);
+        background: #537568; border-color: #537568; color: #fff; box-shadow: 0 3px 8px rgba(83, 117, 104, .22);
     }
-    .as-options .btn-check:focus-visible + .btn { outline: 3px solid rgba(111, 76, 168, .35); outline-offset: 2px; }
+    .as-options .btn-check:focus-visible + .btn { outline: 3px solid rgba(83, 117, 104, .35); outline-offset: 2px; }
     .as-select { margin-left: 1.95rem; max-width: 22rem; border-radius: .6rem; font-size: .85rem; }
     .as-help {
         border-radius: .9rem; padding: .75rem 1rem; display: flex; gap: .7rem; align-items: flex-start;
@@ -103,12 +103,12 @@ $chosen = function (string $code) use ($old): string {
         border-radius: .9rem; padding: .65rem 1rem; border: 1px solid var(--bs-border-color); color: inherit; font-size: .85rem;
         background: var(--bs-body-bg);
     }
-    .as-last:hover { border-color: #8a6cc4; color: inherit; }
+    .as-last:hover { border-color: #86a597; color: inherit; }
     .as-back {
-        border: 1px solid var(--bs-border-color); background: var(--bs-body-bg); color: #5b3f8c; font-weight: 500;
+        border: 1px solid var(--bs-border-color); background: var(--bs-body-bg); color: #537568; font-weight: 500;
         font-size: .8rem; padding: .35rem .9rem; border-radius: .6rem;
     }
-    .as-back:hover { border-color: #8a6cc4; background: rgba(111, 76, 168, .06); color: #5b3f8c; }
+    .as-back:hover { border-color: #86a597; background: rgba(83, 117, 104, .06); color: #537568; }
     @media (max-width: 767.98px) {
         .as-options { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: 0; }
         .as-select { margin-left: 0; }
@@ -224,7 +224,7 @@ $chosen = function (string $code) use ($old): string {
 
         <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
             <button type="submit" class="btn btn-me px-4"><?= __('See my result') ?> <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></button>
-            <a href="<?= h($this->Url->build('/student/dashboard')) ?>" class="btn as-back"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i><?= __('Back to dashboard') ?></a>
+            <a href="<?= h($this->Url->build('/student')) ?>" class="btn as-back"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i><?= __('Back to dashboard') ?></a>
         </div>
         <?= $this->Form->end() ?>
 

@@ -2,6 +2,8 @@
 /** @var \App\View\AppView $this */
 $this->assign('title', __('Sign in'));
 $roles = [['student', __('Student'), 'mortarboard'], ['counselor', __('Counselor'), 'heart-pulse']];
+// Keep the workspace the visitor chose if the form is shown again.
+$workspace = $this->getRequest()->getData('workspace') === 'counselor' ? 'counselor' : 'student';
 ?>
 <div class="auth-wrap">
 
@@ -26,6 +28,10 @@ $roles = [['student', __('Student'), 'mortarboard'], ['counselor', __('Counselor
                 <div class="alert alert-success py-2 small" role="status"><?= __('Your account has been created. You can sign in now.') ?></div>
             <?php endif; ?>
 
+            <?php if (!empty($wrongWorkspace)) : ?>
+                <div class="alert alert-warning py-2 small" role="alert"><?= h($wrongWorkspace) ?></div>
+            <?php endif; ?>
+
             <?php if (!empty($loginFailed)) : ?>
                 <div class="alert alert-danger py-2 small" role="alert"><?= __('Incorrect email or password.') ?></div>
             <?php endif; ?>
@@ -35,7 +41,7 @@ $roles = [['student', __('Student'), 'mortarboard'], ['counselor', __('Counselor
                 <div class="row g-2 mb-2">
                     <?php foreach ($roles as [$value, $label, $icon]) : ?>
                         <div class="col-6">
-                            <input type="radio" class="btn-check" name="workspace" id="ws-<?= $value ?>" value="<?= $value ?>" <?= $value === 'student' ? 'checked' : '' ?>>
+                            <input type="radio" class="btn-check" name="workspace" id="ws-<?= $value ?>" value="<?= $value ?>" <?= $value === $workspace ? 'checked' : '' ?>>
                             <label class="role-card" for="ws-<?= $value ?>"><i class="bi bi-<?= $icon ?>"></i><span><?= $label ?></span></label>
                         </div>
                     <?php endforeach; ?>
@@ -55,23 +61,19 @@ $roles = [['student', __('Student'), 'mortarboard'], ['counselor', __('Counselor
                 <button type="submit" class="btn btn-me w-100"><i class="bi bi-arrow-right me-2"></i><?= __('Sign in to your space') ?></button>
             <?= $this->Form->end() ?>
 
-            <p class="text-center small mt-3 mb-1">
+            <p class="text-center small mt-3 mb-1" data-workspace-link="student">
                 <?= __('New student?') ?>
                 <a href="<?= h($this->Url->build('/register')) ?>" class="fw-semibold text-decoration-none auth-link"><?= __('Create an account') ?></a>
             </p>
-            <p class="text-center small text-muted mb-0">
+            <p class="text-center small text-muted mt-3 mb-0" data-workspace-link="counselor">
                 <?= __('PPK counselor?') ?>
                 <a href="<?= h($this->Url->build('/register/counselor')) ?>" class="text-decoration-none auth-link"><?= __('Register with your invitation code') ?></a>
             </p>
 
-            <div class="privacy-box mt-3">
-                <i class="bi bi-shield-check"></i>
-                <div>
-                    <strong><?= __('Your information stays protected') ?></strong>
-                    <p class="mb-0"><?= __('Access is limited by role. Counseling notes are never visible to administrators or other students.') ?></p>
-                </div>
-            </div>
-            <p class="help-line text-center small text-muted mt-3 mb-0"><?= __('Need help signing in?') ?> <a href="#" class="text-muted"><?= __('Visit the help centre') ?> →</a></p>
+            <p class="privacy-note mt-4 mb-0">
+                <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                <span><strong><?= __('Private and confidential.') ?></strong> <?= __('Your assessment results are seen only by you.') ?></span>
+            </p>
         </div>
 
         <div class="d-flex justify-content-between small text-muted">
@@ -79,6 +81,21 @@ $roles = [['student', __('Student'), 'mortarboard'], ['counselor', __('Counselor
             <a href="#" class="auth-link text-decoration-none fw-medium"><?= __('Need urgent support?') ?> →</a>
         </div>
     </section>
+
+    <script>
+    // Show only the sign-up link that matches the chosen workspace.
+    (function () {
+        var radios = document.querySelectorAll('input[name="workspace"]');
+        function update() {
+            var chosen = document.querySelector('input[name="workspace"]:checked');
+            document.querySelectorAll('[data-workspace-link]').forEach(function (el) {
+                el.hidden = chosen !== null && el.getAttribute('data-workspace-link') !== chosen.value;
+            });
+        }
+        radios.forEach(function (radio) { radio.addEventListener('change', update); });
+        update();
+    })();
+    </script>
 
     <!-- Right panel: brand (animated background) -->
     <?= $this->element('auth_brand') ?>

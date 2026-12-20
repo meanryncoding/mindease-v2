@@ -7,8 +7,7 @@
 
 // Image file names inside webroot/img (change here if an extension differs)
 $smallLogo = 'mindease-logo.gif';
-$heroLogo = 'mindease-logo2.png';
-$uitmLogo = 'uitm-logo1.png';
+$uitmLogo = 'uitm-logo2.png';
 $partnerLine = __('An Institutional Partner');
 
 // Floating light dots: [left %, size px, start offset s, duration s]
@@ -55,13 +54,15 @@ $dots = [[12, 6, 0, 11], [28, 4, 3, 14], [46, 7, 6, 12], [63, 4, 2, 15], [78, 6,
         <h2 class="brand-title"><?= __('Your Wellbeing') ?> <span class="brand-accent"><?= __('Matters.') ?></span></h2>
         <p class="brand-lead"><?= __('A little space to check in, find your balance, and connect with someone who cares.') ?></p>
 
-        <div class="hero-logo-wrap">
-            <?= $this->Html->image($heroLogo, ['alt' => 'MindEase', 'class' => 'mindease-hero-logo']) ?>
-        </div>
+        <ul class="brand-points">
+            <li><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i><?= __('A 2-minute wellness self-check') ?></li>
+            <li><i class="bi bi-calendar-heart" aria-hidden="true"></i><?= __('Book a session with a PPK counselor') ?></li>
+            <li><i class="bi bi-translate" aria-hidden="true"></i><?= __('Available in English and Bahasa Melayu') ?></li>
+        </ul>
     </div>
 
     <div class="brand-foot small">
         <div class="mb-1 fw-semibold"><i class="bi bi-shield-check me-2"></i><?= __('A private space. A kinder starting point.') ?></div>
-        <div class="brand-note"><?= __('A conceptual student wellness experience. Sample records and scores are illustrative, not clinical diagnoses.') ?></div>
+        <div class="brand-note"><?= __('A self-check for UiTM students. Results are not a clinical diagnosis.') ?></div>
     </div>
 </section>

@@ -1384,3 +1384,49 @@ msgstr "Ambil penilaian sekali lagi"
 
 msgid "This is a self-check based on adapted questionnaires. It is not a diagnosis. Only a trained professional can tell you more."
 msgstr "Ini ialah semakan kendiri berdasarkan soal selidik yang diadaptasi. Ia bukan diagnosis. Hanya profesional terlatih boleh memberi penjelasan lanjut."
+
+# Student dashboard with real assessment data (December 2026)
+msgid "Start the wellness assessment"
+msgstr "Mulakan penilaian kesejahteraan"
+
+msgid "No check-ins yet"
+msgstr "Belum ada semakan lagi"
+
+msgid "Take your first wellness assessment to start seeing how you are doing over time."
+msgstr "Ambil penilaian kesejahteraan pertama anda untuk mula melihat keadaan anda dari semasa ke semasa."
+
+msgid "Line chart of your wellbeing scores from {0} ({1}) to {2} ({3}). The same values are listed in a table for screen readers."
+msgstr "Carta garis skor kesejahteraan anda dari {0} ({1}) hingga {2} ({3}). Nilai yang sama disenaraikan dalam jadual untuk pembaca skrin."
+
+msgid "Your wellbeing scores"
+msgstr "Skor kesejahteraan anda"
+
+# Sign-in page privacy line (December 2026)
+msgid "Private and confidential."
+msgstr "Peribadi dan sulit."
+
+msgid "Your assessment results are seen only by you."
+msgstr "Keputusan penilaian anda hanya dilihat oleh anda."
+
+
+# Sign-in brand panel (December 2026)
+msgid "A 2-minute wellness self-check"
+msgstr "Semakan kesejahteraan kendiri 2 minit"
+
+msgid "Book a session with a PPK counselor"
+msgstr "Tempah sesi dengan kaunselor PPK"
+
+msgid "Available in English and Bahasa Melayu"
+msgstr "Tersedia dalam Bahasa Inggeris dan Bahasa Melayu"
+
+msgid "A self-check for UiTM students. Results are not a clinical diagnosis."
+msgstr "Semakan kendiri untuk pelajar UiTM. Keputusan bukan diagnosis klinikal."
+
+
+# Sign-in: workspace must match the account (December 2026)
+msgid "This is not a counselor account. Choose Student to sign in."
+msgstr "Ini bukan akaun kaunselor. Pilih Pelajar untuk log masuk."
+
+msgid "This is not a student account. Choose Counselor to sign in."
+msgstr "Ini bukan akaun pelajar. Pilih Kaunselor untuk log masuk."
+

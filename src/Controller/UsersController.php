@@ -30,7 +30,23 @@ class UsersController extends AppController
         $result = $this->Authentication->getResult();
 
         if ($result !== null && $result->isValid()) {
-            $home = $this->homeFor((string)$this->Authentication->getIdentity()->get('role'));
+            $role = (string)$this->Authentication->getIdentity()->get('role');
+
+            // The account must match the workspace chosen on the form (Student or Counselor).
+            if ($this->request->is('post')) {
+                $chosen = (string)$this->request->getData('workspace');
+                if ($chosen !== $role) {
+                    $this->Authentication->logout();
+                    $this->set('loginFailed', false);
+                    $this->set('wrongWorkspace', $chosen === 'counselor'
+                        ? __('This is not a counselor account. Choose Student to sign in.')
+                        : __('This is not a student account. Choose Counselor to sign in.'));
+
+                    return null;
+                }
+            }
+
+            $home = $this->homeFor($role);
             if ($home === null) {
                 $this->Authentication->logout();
 

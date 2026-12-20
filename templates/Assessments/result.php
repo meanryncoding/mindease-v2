@@ -114,12 +114,12 @@ $scaleBar = function (string $name, int $score, string $band) use ($scales, $ton
         border-radius: .9rem; padding: .75rem .9rem; border: 1px solid var(--bs-border-color); background: var(--bs-body-bg);
         font-size: .85rem; transition: all .15s ease;
     }
-    .rs-next:hover { border-color: #8a6cc4; color: inherit; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(91, 63, 140, .12); }
-    .rs-next.is-main { background: #5b3f8c; border-color: #5b3f8c; color: #fff; }
+    .rs-next:hover { border-color: #86a597; color: inherit; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(83, 117, 104, .12); }
+    .rs-next.is-main { background: #537568; border-color: #537568; color: #fff; }
     .rs-next.is-main:hover { color: #fff; }
     .rs-next-icon {
         width: 2rem; height: 2rem; border-radius: .6rem; display: inline-flex; align-items: center; justify-content: center;
-        background: rgba(111, 76, 168, .12); color: #6f4ca8; font-size: .95rem; flex-shrink: 0;
+        background: rgba(83, 117, 104, .12); color: #456258; font-size: .95rem; flex-shrink: 0;
     }
     .rs-next.is-main .rs-next-icon { background: rgba(255, 255, 255, .18); color: #fff; }
     .rs-crisis { border-radius: 1.1rem; padding: 1.1rem 1.25rem; background: rgba(208, 70, 79, .08); border: 1px solid rgba(208, 70, 79, .3); }
@@ -217,7 +217,7 @@ $scaleBar = function (string $name, int $score, string $band) use ($scales, $ton
                 </a>
             </div>
             <div class="col-md-4">
-                <a class="rs-next" href="<?= h($this->Url->build('/student/dashboard')) ?>">
+                <a class="rs-next" href="<?= h($this->Url->build('/student')) ?>">
                     <span class="rs-next-icon"><i class="bi bi-grid" aria-hidden="true"></i></span>
                     <span><strong class="d-block"><?= __('Back to dashboard') ?></strong><span class="small text-muted"><?= __('Your sessions and updates') ?></span></span>
                 </a>

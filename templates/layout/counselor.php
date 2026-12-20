@@ -18,7 +18,7 @@ $navVars = ['name' => $name, 'initials' => $initials];
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <?= $this->Html->css('mindease.css?v=6') ?>
+    <?= $this->Html->css('mindease.css?v=' . filemtime(WWW_ROOT . 'css' . DS . 'mindease.css')) ?>
     <?= $this->Html->css('counselor.css?v=1') ?>
     <?= $this->Html->script('accessibility.js?v=2') ?>
     <?= $this->fetch('css') ?>

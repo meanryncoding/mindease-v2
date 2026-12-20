@@ -375,3 +375,147 @@ body { font-family: 'Inter', system-ui, sans-serif; background-color: var(--me-b
 .session-row:hover { border-color: var(--me-lavender-strong); background: var(--me-hover); color: var(--me-ink); }
 
 @media (max-width: 575px) { .step-row { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   Sage theme + sizes (December 2026)
+   Replaces the old "Size tweaks" block. Keep this block at the
+   very END of webroot/css/mindease.css.
+   ========================================================= */
+
+/* ----- Whole app: a little smaller ----- */
+html { font-size: 15px; }
+
+/* ----- Colours (light) ----- */
+:root {
+    --me-accent: #456258;          /* links, icons, active menu */
+    --me-brand-1: #5f8576;         /* primary button gradient */
+    --me-brand-2: #537568;
+    --me-brand-hover-1: #4f7062;
+    --me-brand-hover-2: #44625a;
+    --me-bg: #FAF9F6;              /* page background */
+    --me-surface: #ffffff;         /* cards */
+    --me-surface-alt: #FAF9F6;     /* sign-in form side */
+    --me-input-bg: #ffffff;
+    --me-border: #e3e6df;
+    --me-ink: #293D35;             /* headings and main text */
+    --me-muted: #68766F;           /* body text, hints */
+    --me-lavender: #E5EDE2;        /* selected card, soft fills */
+    --me-lavender-border: #d4e0d0;
+    --me-lavender-strong: #a9c1a3;
+    --me-hover: #f0f4ee;
+    --me-green-bg: #F1E9F8;        /* secondary accent (lilac) cards */
+    --me-green-border: #e3d4ef;
+    --me-green-ink: #3b2d48;
+    --me-green-link: #6a4d86;
+    --me-focus-ring: rgba(83, 117, 104, .18);
+    --me-shadow: rgba(83, 117, 104, .22);
+}
+
+/* ----- Colours (dark) ----- */
+[data-bs-theme="dark"] {
+    --me-accent: #a9cbbb;
+    --me-brand-1: #5f8a79;
+    --me-brand-2: #4d7364;
+    --me-brand-hover-1: #557d6d;
+    --me-brand-hover-2: #44685a;
+    --me-bg: #111614;
+    --me-surface: #19201d;
+    --me-surface-alt: #151b18;
+    --me-input-bg: #1f2824;
+    --me-border: #2f3b36;
+    --me-ink: #e6eee9;
+    --me-muted: #a3b2aa;
+    --me-lavender: #22302a;
+    --me-lavender-border: #2f4039;
+    --me-lavender-strong: #4f6d61;
+    --me-hover: #1f2a25;
+    --me-green-bg: #2a2233;
+    --me-green-border: #3a2f47;
+    --me-green-ink: #e6dcef;
+    --me-green-link: #cdb5e6;
+    --me-focus-ring: rgba(169, 203, 187, .3);
+    --bs-body-bg: #19201d;
+    --bs-body-color: #e6eee9;
+    --bs-border-color: #2f3b36;
+    --bs-secondary-color: #a3b2aa;
+}
+:focus-visible { outline-color: #537568; }
+.counselor-option:focus-within { outline-color: #537568; }
+
+/* ----- Sign-in and register: form side ----- */
+.auth-wrap { grid-template-columns: 3fr 2fr; }
+.auth-side { padding: 1.1rem 2.5rem; }
+.auth-form-body { max-width: 370px; }
+.auth-form-body h1 { font-size: 1.35rem; margin-bottom: .2rem !important; }
+.auth-form-body > p.text-muted { font-size: .8rem; margin-bottom: 1rem !important; }
+.auth-form-side .form-label { font-size: .78rem; margin-bottom: .2rem; }
+.auth-form-side .form-control { padding: .45rem .75rem; font-size: .82rem; margin-bottom: .75rem !important; }
+.role-card { padding: .5rem .4rem; font-size: .76rem; }
+.role-card i { font-size: .95rem; }
+.auth-form-side .btn-me { padding: .55rem; font-size: .85rem; }
+.auth-form-side .form-check-label, .auth-form-side .auth-link { font-size: .78rem; }
+.auth-form-body .text-center.small { font-size: .78rem; }
+.auth-form-side > .d-flex.small { font-size: .74rem; }
+
+/* Privacy line: one small centred line */
+.privacy-note {
+    display: block; margin-top: 1.25rem !important; text-align: center;
+    font-size: .72rem; color: var(--me-muted); line-height: 1.5;
+}
+.privacy-note i { color: var(--me-accent); font-size: .8rem; margin-right: .3rem; vertical-align: -1px; }
+.privacy-note strong { color: var(--me-ink); font-weight: 600; }
+.privacy-note { text-wrap: balance; }
+
+/* ----- Sign-in and register: brand panel (light sage) ----- */
+.auth-brand-side {
+    color: #293D35;
+    background: linear-gradient(170deg, #E3EDE0 0%, #DCE8D9 55%, #cfdecb 100%);
+}
+.brand-glow-top { display: none; }
+.brand-glow-low { background: radial-gradient(circle, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 70%); }
+.brand-glow-lotus { display: none; }
+.brand-dot { background: rgba(83, 117, 104, .35); box-shadow: 0 0 8px rgba(255, 255, 255, .9); }
+.brand-wave path { fill: rgba(83, 117, 104, .10); }
+.brand-wave path[fill="none"] { fill: none; stroke: rgba(83, 117, 104, .25); }
+
+.brand-top { gap: .7rem; }
+.mindease-logo { height: 48px; }
+.brand-name { font-size: 1.75rem; color: #293D35; }
+.uitm-pill {
+    gap: .6rem; padding: .25rem .75rem; border-radius: .75rem;
+    border-color: rgba(41, 61, 53, .12); background: rgba(255, 255, 255, .55);
+}
+.uitm-logo { height: 40px; }
+.uitm-divider { background: rgba(41, 61, 53, .18); }
+.uitm-text { font-size: .62rem; opacity: 1; color: #46574F; }
+
+.brand-title { font-size: clamp(1.4rem, 2vw, 1.9rem); margin-bottom: .5rem; color: #293D35; }
+.brand-accent {
+    background: none; -webkit-background-clip: border-box; background-clip: border-box;
+    -webkit-text-fill-color: #537568; color: #537568;
+}
+.brand-lead { font-size: .85rem; max-width: 21rem; opacity: 1; color: #46574F; }
+.hero-logo-wrap, .mindease-hero-logo { display: none; }
+
+.brand-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .6rem; max-width: 21rem; }
+.brand-points li {
+    display: flex; align-items: center; gap: .65rem; font-size: .8rem; color: #293D35;
+    background: rgba(255, 255, 255, .55); border: 1px solid rgba(41, 61, 53, .08);
+    border-radius: .75rem; padding: .55rem .75rem;
+}
+.brand-points i {
+    width: 1.75rem; height: 1.75rem; border-radius: .55rem; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #D9C6EB; color: #4a3760; font-size: .85rem;
+}
+.brand-foot { color: #293D35; font-size: .78rem; }
+.brand-note { font-size: .66rem; opacity: 1; color: #46574F; }
+
+/* Short screens */
+@media (max-height: 720px) and (min-width: 992px) {
+    .mindease-logo { height: 42px; }
+    .brand-name { font-size: 1.55rem; }
+    .uitm-logo { height: 34px; }
+    .brand-title { font-size: clamp(1.3rem, 1.8vw, 1.6rem); }
+    .brand-points { margin-top: 1rem; gap: .45rem; }
+}
