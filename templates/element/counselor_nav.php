@@ -9,8 +9,6 @@
 $path = rtrim($this->getRequest()->getPath(), '/') ?: '/';
 $items = [
     ['label' => __('Care overview'), 'url' => '/counselor', 'icon' => 'bi-house-heart', 'exact' => true],
-    ['label' => __('Student caseload'), 'url' => '#', 'icon' => 'bi-people'],
-    ['label' => __('Clinical notes'), 'url' => '#', 'icon' => 'bi-journal-text'],
     ['label' => __('Appointments'), 'url' => '/counselor/appointments', 'icon' => 'bi-calendar-week'],
     ['label' => __('Manage availability'), 'url' => '/counselor/availability', 'icon' => 'bi-calendar-plus'],
 ];
@@ -29,15 +27,13 @@ $items = [
     <ul class="list-unstyled d-grid gap-1 mb-0">
         <?php foreach ($items as $item) :
             $url = $item['url'];
-            if ($url === '#') {
-                $active = false;
-            } elseif (!empty($item['exact'])) {
+            if (!empty($item['exact'])) {
                 $active = $path === $url;
             } else {
                 $active = $path === $url || str_starts_with($path, $url . '/');
             } ?>
             <li>
-                <a class="nav-item-link" href="<?= $url === '#' ? '#' : $this->Url->build($url) ?>"<?= $active ? ' aria-current="page"' : '' ?>>
+                <a class="nav-item-link" href="<?= $this->Url->build($url) ?>"<?= $active ? ' aria-current="page"' : '' ?>>
                     <i class="bi <?= h($item['icon']) ?>" aria-hidden="true"></i>
                     <span><?= h($item['label']) ?></span>
                 </a>
@@ -55,6 +51,7 @@ $items = [
     <span class="avatar" aria-hidden="true"><?= h($initials) ?></span>
     <div class="flex-grow-1 small">
         <div class="fw-medium"><?= h($name) ?></div>
-        <a href="<?= $this->Url->build('/logout') ?>" class="text-muted text-decoration-none"><?= __('Sign out') ?></a>
+        <a href="<?= $this->Url->build('/profile') ?>" class="text-muted text-decoration-none"><?= __('Account settings') ?></a>
     </div>
+    <a href="<?= $this->Url->build('/logout') ?>" class="text-muted" aria-label="<?= __('Sign out') ?>"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></a>
 </div>

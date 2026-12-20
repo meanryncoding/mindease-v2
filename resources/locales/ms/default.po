@@ -1430,3 +1430,142 @@ msgstr "Ini bukan akaun kaunselor. Pilih Pelajar untuk log masuk."
 msgid "This is not a student account. Choose Counselor to sign in."
 msgstr "Ini bukan akaun pelajar. Pilih Kaunselor untuk log masuk."
 
+
+# Results, support and breathing pages (December 2026)
+msgid "Every wellness assessment you have taken. Only you can see this page."
+msgstr "Semua penilaian kesejahteraan yang telah anda ambil. Hanya anda boleh melihat halaman ini."
+
+msgid "Wellbeing"
+msgstr "Kesejahteraan"
+
+msgid "Wellbeing is 100 minus the average of your mood and worry score and your stress score, so a higher number is more positive. It is a self-check, not a diagnosis."
+msgstr "Kesejahteraan ialah 100 tolak purata skor emosi dan kebimbangan serta skor tekanan anda, jadi nombor lebih tinggi bermaksud lebih positif. Ini semakan kendiri, bukan diagnosis."
+
+msgid "Help is available. You do not have to go through things alone."
+msgstr "Bantuan sentiasa ada. Anda tidak perlu melaluinya seorang diri."
+
+msgid "In danger or thinking of ending your life?"
+msgstr "Dalam bahaya atau terfikir untuk menamatkan nyawa?"
+
+msgid "Call emergency services now, or go to the nearest hospital emergency department."
+msgstr "Hubungi perkhidmatan kecemasan sekarang, atau pergi ke jabatan kecemasan hospital yang terdekat."
+
+msgid "Call 999"
+msgstr "Hubungi 999"
+
+msgid "Befrienders Kuala Lumpur"
+msgstr "Befrienders Kuala Lumpur"
+
+msgid "Emotional support, 24 hours"
+msgstr "Sokongan emosi, 24 jam"
+
+msgid "Talian Kasih"
+msgstr "Talian Kasih"
+
+msgid "Support line, 24 hours"
+msgstr "Talian sokongan, 24 jam"
+
+msgid "Talian HEAL"
+msgstr "Talian HEAL"
+
+msgid "Mental health support, 8 am to midnight daily"
+msgstr "Sokongan kesihatan mental, 8 pagi hingga tengah malam setiap hari"
+
+msgid "UiTM counselors can talk with you about stress, studies, relationships or anything that is weighing on you. Sessions are confidential."
+msgstr "Kaunselor UiTM boleh berbual dengan anda tentang tekanan, pelajaran, hubungan atau apa sahaja yang membebankan anda. Sesi adalah sulit."
+
+msgid "Small things that can help today"
+msgstr "Perkara kecil yang boleh membantu hari ini"
+
+msgid "Take a two-minute breathing break."
+msgstr "Ambil rehat pernafasan selama dua minit."
+
+msgid "Message or call someone you trust."
+msgstr "Hantar mesej atau hubungi orang yang anda percayai."
+
+msgid "Step outside, drink some water and rest your eyes."
+msgstr "Keluar sebentar, minum air dan rehatkan mata anda."
+
+msgid "Your assessment answers and results are seen only by you."
+msgstr "Jawapan dan keputusan penilaian anda hanya dilihat oleh anda."
+
+msgid "When you book a session, only your counselor sees your booking details."
+msgstr "Apabila anda menempah sesi, hanya kaunselor anda yang melihat butiran tempahan anda."
+
+msgid "Your password is stored securely and is never shown to anyone."
+msgstr "Kata laluan anda disimpan dengan selamat dan tidak pernah ditunjukkan kepada sesiapa."
+
+msgid "Breathing exercise"
+msgstr "Latihan pernafasan"
+
+msgid "Breathe in"
+msgstr "Tarik nafas"
+
+msgid "Hold"
+msgstr "Tahan"
+
+msgid "Breathe out"
+msgstr "Hembus nafas"
+
+msgid "Ready when you are"
+msgstr "Mula bila anda bersedia"
+
+msgid "Well done. Notice how you feel now."
+msgstr "Syabas. Perhatikan perasaan anda sekarang."
+
+msgid "Follow the circle for two minutes: breathe in for 4 seconds, hold for 4, breathe out for 6."
+msgstr "Ikut bulatan selama dua minit: tarik nafas 4 saat, tahan 4 saat, hembus 6 saat."
+
+msgid "Start"
+msgstr "Mula"
+
+msgid "Stop"
+msgstr "Berhenti"
+
+
+# profile (December 2026)
+msgid "My profile"
+msgstr "Profil saya"
+
+msgid "Student account"
+msgstr "Akaun pelajar"
+
+msgid "Counselor account"
+msgstr "Akaun kaunselor"
+
+msgid "Your profile has been updated."
+msgstr "Profil anda telah dikemas kini."
+
+msgid "Your password has been changed."
+msgstr "Kata laluan anda telah ditukar."
+
+msgid "Your details"
+msgstr "Maklumat anda"
+
+msgid "Your email is used to sign in and cannot be changed here."
+msgstr "Emel anda digunakan untuk log masuk dan tidak boleh ditukar di sini."
+
+msgid "Save changes"
+msgstr "Simpan perubahan"
+
+msgid "Change password"
+msgstr "Tukar kata laluan"
+
+msgid "Current password"
+msgstr "Kata laluan semasa"
+
+msgid "New password"
+msgstr "Kata laluan baharu"
+
+msgid "At least 8 characters"
+msgstr "Sekurang-kurangnya 8 aksara"
+
+msgid "Confirm new password"
+msgstr "Sahkan kata laluan baharu"
+
+msgid "Your current password is not correct."
+msgstr "Kata laluan semasa anda tidak betul."
+
+msgid "Your password could not be changed. Please try again."
+msgstr "Kata laluan anda tidak dapat ditukar. Sila cuba lagi."
+

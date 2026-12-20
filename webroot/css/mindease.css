@@ -519,3 +519,44 @@ html { font-size: 15px; }
     .brand-title { font-size: clamp(1.3rem, 1.8vw, 1.6rem); }
     .brand-points { margin-top: 1rem; gap: .45rem; }
 }
+
+/* =========================================================
+   Portal sizes (December 2026)
+   Student and counselor pages: smaller and tidier.
+   People who want bigger text can use the accessibility menu.
+   Keep this block at the very END of webroot/css/mindease.css.
+   ========================================================= */
+
+/* Text inside the portal follows this size */
+.portal-main { font-size: .92rem; }
+
+/* Sidebar */
+.portal-sidebar { width: 232px; flex: 0 0 232px; padding: 1rem .8rem; }
+.portal-logo { height: 28px; }
+.portal-brand { font-size: 1.15rem; }
+.portal-org { font-size: .56rem; }
+.workspace-pill { font-size: .68rem; padding: .15rem .6rem; }
+.nav-item-link { font-size: .82rem; padding: .45rem .7rem; gap: .6rem; border-radius: .5rem; }
+.nav-item-link i { font-size: .95rem; }
+.support-card { font-size: .76rem; padding: .75rem; border-radius: .7rem; }
+.portal-sidebar .avatar { width: 1.9rem; height: 1.9rem; font-size: .66rem; }
+
+/* Top bar */
+.portal-topbar { padding: .5rem 1.25rem; font-size: .82rem; }
+.portal-topbar .btn-ghost { padding: .25rem .45rem; font-size: .85rem; }
+.portal-topbar .avatar { width: 1.9rem; height: 1.9rem; font-size: .66rem; }
+
+/* Page content */
+.portal-content { max-width: 1140px; padding: 1.25rem 1.5rem; }
+.portal-content .h3, .portal-content h1.h3 { font-size: 1.45rem; }
+.portal-content .h4 { font-size: 1.2rem; }
+.portal-content .h5 { font-size: 1.02rem; }
+.portal-content .h6 { font-size: .9rem; }
+.portal-content .btn-me { padding: .45rem 1rem; font-size: .84rem; }
+.portal-content .btn { font-size: .84rem; }
+.card-soft { padding: 1.05rem 1.15rem; border-radius: .9rem; }
+.eyebrow { font-size: .64rem; }
+.hero-card-img { height: 86px; }
+.stat-number { font-size: 1.65rem; }
+.chip { font-size: .68rem; }
+.portal-footer { font-size: .76rem; padding: .8rem 1.5rem; }

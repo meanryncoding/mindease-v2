@@ -179,6 +179,46 @@ class UsersTable extends Table
     }
 
     /**
+     * Rules for a student updating their own profile. Email and student ID cannot be changed here.
+     *
+     * Used with patchEntity($user, $data, ['validate' => 'profileStudent']).
+     *
+     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @return \Cake\Validation\Validator
+     */
+    public function validationProfileStudent(Validator $validator): Validator
+    {
+        $validator = $this->validationDefault($validator);
+
+        $validator->notEmptyString('name', __('Please enter your full name.'));
+        $validator->notEmptyString('faculty', __('Please enter your faculty.'));
+        $validator->notEmptyString('program', __('Please enter your program.'));
+        $validator
+            ->notEmptyString('year_of_study', __('Please choose your year of study.'))
+            ->range('year_of_study', [1, 8], __('Please choose your year of study.'));
+
+        return $validator;
+    }
+
+    /**
+     * Rules for a counselor updating their own profile.
+     *
+     * Used with patchEntity($user, $data, ['validate' => 'profileCounselor']).
+     *
+     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @return \Cake\Validation\Validator
+     */
+    public function validationProfileCounselor(Validator $validator): Validator
+    {
+        $validator = $this->validationDefault($validator);
+
+        $validator->notEmptyString('name', __('Please enter your full name.'));
+        $validator->notEmptyString('specialisation', __('Please enter your specialisation.'));
+
+        return $validator;
+    }
+
+    /**
      * Rules both registration forms share: a name, a new email address and a confirmed password.
      *
      * @param \Cake\Validation\Validator $validator Validator instance.

@@ -148,7 +148,7 @@ if ($hasData) {
             <i class="bi bi-wind fs-5" aria-hidden="true"></i>
             <h2 id="pause-title" class="h6 fw-semibold mt-2 mb-2"><?= __('Take a gentle pause') ?></h2>
             <p class="small mb-3"><?= __('Try a two-minute breathing exercise between your classes.') ?></p>
-            <a href="#" class="fw-medium text-decoration-none small link-green"><?= __('Start breathing exercise') ?> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="<?= h($this->Url->build('/student/breathing')) ?>" class="fw-medium text-decoration-none small link-green"><?= __('Start breathing exercise') ?> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </section>
     </div>
 </div>

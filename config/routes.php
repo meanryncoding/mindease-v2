@@ -57,9 +57,13 @@ return function (RouteBuilder $routes): void {
          */
         $builder->connect('/', ['controller' => 'Users', 'action' => 'login']);
         $builder->connect('/logout', ['controller' => 'Users', 'action' => 'logout']);
+        $builder->connect('/profile', ['controller' => 'Users', 'action' => 'profile']);
         $builder->connect('/register', ['controller' => 'Users', 'action' => 'register']);
         $builder->connect('/register/counselor', ['controller' => 'Users', 'action' => 'registerCounselor']);
         $builder->connect('/student', ['controller' => 'Dashboard', 'action' => 'student']);
+        $builder->connect('/student/results', ['controller' => 'Dashboard', 'action' => 'results']);
+        $builder->connect('/student/support', ['controller' => 'Dashboard', 'action' => 'support']);
+        $builder->connect('/student/breathing', ['controller' => 'Dashboard', 'action' => 'breathing']);
         // Student wellness assessment
         $builder->connect('/student/assessment', ['controller' => 'Assessments', 'action' => 'take']);
         $builder->connect('/student/assessment/{id}', ['controller' => 'Assessments', 'action' => 'result'])

@@ -72,7 +72,7 @@ $navVars = ['name' => $name, 'initials' => $initials];
 
             <footer class="portal-footer small text-muted">
                 <span>MindEase · <?= __('Your wellbeing matters.') ?></span>
-                <span><a href="#" class="text-muted"><?= __('Privacy and confidentiality') ?></a> · <a href="#" class="text-muted"><?= __('Help centre') ?></a></span>
+                <span><a href="<?= h($this->Url->build('/student/support#privacy')) ?>" class="text-muted"><?= __('Privacy and confidentiality') ?></a> · <a href="<?= h($this->Url->build('/student/support')) ?>" class="text-muted"><?= __('Help centre') ?></a></span>
             </footer>
         </div>
     </div>

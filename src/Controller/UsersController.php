@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Authentication\PasswordHasher\DefaultPasswordHasher;
 use Cake\Core\Configure;
 use Cake\Event\EventInterface;
 
@@ -64,6 +65,77 @@ class UsersController extends AppController
         $this->Authentication->logout();
 
         return $this->redirect('/');
+    }
+
+    /**
+     * The signed-in user's own profile: update details and change the password.
+     * Email and student ID are shown but cannot be changed.
+     */
+    public function profile()
+    {
+        $this->response = $this->response->withDisabledCache();
+        $identity = $this->Authentication->getIdentity();
+        $role = (string)$identity->get('role');
+        if ($role !== 'student' && $role !== 'counselor') {
+            return $this->redirect('/');
+        }
+        $this->viewBuilder()->setLayout($role);
+
+        $Users = $this->fetchTable('Users');
+        $user = $Users->get((int)$identity->getIdentifier());
+        $passwordErrors = [];
+        $saved = $this->request->getQuery('saved');
+
+        if ($this->request->is(['post', 'put'])) {
+            if ($this->request->getData('form') === 'password') {
+                // Change password: check the current one first.
+                $current = $this->formText('current_password', false);
+                $new = $this->formText('new_password', false);
+                $confirm = $this->formText('new_password_confirm', false);
+
+                if ($current === '' || !(new DefaultPasswordHasher())->check($current, (string)$user->password)) {
+                    $passwordErrors['current_password'] = __('Your current password is not correct.');
+                }
+                if (mb_strlen($new) < 8) {
+                    $passwordErrors['new_password'] = __('Password must be at least 8 characters.');
+                }
+                if ($new !== $confirm) {
+                    $passwordErrors['new_password_confirm'] = __('The two passwords do not match.');
+                }
+
+                if ($passwordErrors === []) {
+                    $user->set('password', $new);
+                    if ($Users->save($user)) {
+                        return $this->redirect('/profile?saved=password');
+                    }
+                    $passwordErrors['new_password'] = __('Your password could not be changed. Please try again.');
+                }
+            } else {
+                // Update details: only these fields are taken from the form.
+                $fields = $role === 'student'
+                    ? ['name', 'faculty', 'program', 'year_of_study']
+                    : ['name', 'specialisation'];
+                $data = [];
+                foreach ($fields as $field) {
+                    $data[$field] = $this->formText($field);
+                }
+                $user = $Users->patchEntity($user, $data, [
+                    'validate' => $role === 'student' ? 'profileStudent' : 'profileCounselor',
+                    'fields' => $fields,
+                ]);
+
+                if (!$user->hasErrors() && $Users->save($user)) {
+                    // Keep the name in the menu up to date.
+                    $this->Authentication->setIdentity($user);
+
+                    return $this->redirect('/profile?saved=details');
+                }
+            }
+        }
+
+        $this->set(compact('user', 'role', 'passwordErrors', 'saved'));
+
+        return null;
     }
 
     /** Student registration form. */
