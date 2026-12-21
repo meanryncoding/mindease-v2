@@ -560,3 +560,17 @@ html { font-size: 15px; }
 .stat-number { font-size: 1.65rem; }
 .chip { font-size: .68rem; }
 .portal-footer { font-size: .76rem; padding: .8rem 1.5rem; }
+
+/* Sign-in and register/* Sign-in and register: fit short laptop screens */
+.auth-form-side { overflow-y: auto; }
+.auth-form-body h1 { font-size: 1.25rem; }
+.auth-form-body .alert { font-size: .76rem; padding: .45rem .7rem; margin-bottom: .75rem; border-radius: .6rem; }
+.auth-form-side .form-label { margin-bottom: .15rem; }
+.auth-form-side .form-control { margin-bottom: .55rem !important; }
+.role-card { padding: .4rem .4rem; gap: .1rem; }
+.auth-form-body .mb-3 { margin-bottom: .7rem !important; }
+.privacy-note { margin-top: .75rem !important; }
+@media (max-height: 800px) and (min-width: 992px) {
+    .auth-side { padding-top: .75rem; padding-bottom: .75rem; }
+    .auth-form-body > p.text-muted { margin-bottom: .6rem !important; }
+}
