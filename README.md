@@ -1,58 +1,96 @@
-# CakePHP Application Skeleton
+# MindEase v2.0
 
-![Build Status](https://github.com/cakephp/app/actions/workflows/ci.yml/badge.svg?branch=5.x)
-[![Total Downloads](https://img.shields.io/packagist/dt/cakephp/app.svg?style=flat-square)](https://packagist.org/packages/cakephp/app)
-[![PHPStan](https://img.shields.io/badge/PHPStan-level%208-brightgreen.svg?style=flat-square)](https://github.com/phpstan/phpstan)
+A student mental-wellness portal for Universiti Teknologi MARA (UiTM). Students can check in on how they feel through a short, private self-assessment and book a session with a counselor of the Pusat Psikologi & Kaunseling (PPK). Counselors manage their requests, open times and referrals in one place.
 
-A skeleton for creating applications with [CakePHP](https://cakephp.org) 5.x.
+Built for **IMS611 – System Analysis and Design in Information Management**, Faculty of Information Science, UiTM Puncak Perdana.
 
-The framework source code can be found here: [cakephp/cakephp](https://github.com/cakephp/cakephp).
+![Sign-in page](docs/screenshots/login.jpg)
 
-## Installation
+## Features
 
-1. Download [Composer](https://getcomposer.org/doc/00-intro.md) or update `composer self-update`.
-2. Run `php composer.phar create-project --prefer-dist cakephp/app [app_name]`.
+### Student workspace
+- **Wellness self-assessment:** ten questions in three parts (mood and worry, stress, support), based on short screening scales. The result is seen by the student only and is not a diagnosis.
+- **Crisis support:** if the student reports thoughts of self-harm, emergency contacts (999, Befrienders KL, Talian Kasih, Talian HEAL) appear first.
+- **Results & progress:** every earlier result, and a wellbeing chart on the dashboard.
+- **Book a session:** choose a counselor, a 2-hour time and online or in person, with consent.
+- **My sessions:** status, video link, cancel, and accept or decline a new time proposed by the counselor.
+- **Referral consent:** when a counselor passes a request to a colleague, the student decides whether to move.
+- **Support resources** and a guided 2-minute **breathing exercise**.
+- **Profile:** update personal details and change the password.
 
-If Composer is installed globally, run
+### Counselor workspace
+- **Care overview:** pending requests, today's sessions, referrals and student updates.
+- **Appointments:** weekly view; confirm, suggest another time, decline or refer a request. Online sessions need a video link.
+- **Manage availability:** 2-hour sessions between 8 AM and 5 PM that skip the lunch break and the Friday prayer break.
+- **Calendar:** the month at a glance, with confirmed sessions, requests and free times.
 
-```bash
-composer create-project --prefer-dist cakephp/app
-```
+### For everyone
+- English and Bahasa Melayu
+- Light and dark mode
+- Accessibility settings: text size, high contrast, easy-to-read font, wider spacing and reduced motion
+- In-app notifications
 
-In case you want to use a custom app dir name (e.g. `/myapp/`):
+| Student dashboard | Assessment result |
+|---|---|
+| ![Student dashboard](docs/screenshots/student-dashboard.jpg) | ![Assessment result](docs/screenshots/result.jpg) |
 
-```bash
-composer create-project --prefer-dist cakephp/app myapp
-```
+| Care overview | Calendar |
+|---|---|
+| ![Care overview](docs/screenshots/care-overview.jpg) | ![Calendar](docs/screenshots/calendar.jpg) |
 
-You can now either use your machine's webserver to view the default home page, or start
-up the built-in webserver with:
+| Booking a session | Dark mode |
+|---|---|
+| ![Booking a session](docs/screenshots/booking.jpg) | ![Dark mode](docs/screenshots/dark-mode.jpg) |
 
-```bash
-bin/cake server -p 8765
-```
+## Tech stack
 
-Then visit `http://localhost:8765` to see the welcome page.
+- PHP 8.3 and CakePHP 5
+- MySQL 8 (or MariaDB)
+- CakePHP Authentication plugin and Migrations
+- Bootstrap 5 with a custom theme (`webroot/css/mindease.css`)
+- Developed on Laragon (Windows)
 
-## Demo app
+## Getting started
 
-Check out the [5.x-demo branch](https://github.com/cakephp/app/tree/5.x-demo), which contains demo migrations and a seeder.
-See the [README](https://github.com/cakephp/app/blob/5.x-demo/README.md) on how to get it running.
+1. **Clone the repository** into your web root, for example `C:\laragon\www\mindease-v2`:
+   ```bash
+   git clone https://github.com/meanryncoding/mindease-v2.git
+   cd mindease-v2
+   ```
+2. **Install the libraries:**
+   ```bash
+   composer install
+   ```
+3. **Create the database.** Create an empty MySQL database named `mindease_v2` with the character set `utf8mb4`.
+4. **Set up the connection.** Copy `config/app_local.example.php` to `config/app_local.php`, then fill in the database name, user and password and a new security salt. Never commit `app_local.php`; it is listed in `.gitignore`.
+5. **Build the tables:**
+   ```bash
+   bin/cake migrations migrate
+   ```
+6. **Open the app.** With Laragon, go to `http://mindease-v2.test`. Otherwise run `bin/cake server -p 8765` and open `http://localhost:8765`.
+7. **Create accounts.** Register a student from the sign-in page. A counselor registers with the PPK invitation code set by the administrator.
 
-## Update
+## Project structure
 
-Since this skeleton is a starting point for your application and various files
-would have been modified as per your needs, there isn't a way to provide
-automated upgrades, so you have to do any updates manually.
+| Folder | Contents |
+|---|---|
+| `src/Controller` | Student, counselor, assessment, referral and calendar controllers |
+| `src/Model` | Tables, entities and enums |
+| `src/Service` | `AssessmentScorer`, which scores the self-assessment |
+| `templates` | Page templates, layouts, elements and cells |
+| `config/Migrations` | Database tables, built with migrations |
+| `resources/locales/ms` | Bahasa Melayu translations |
+| `webroot/css/mindease.css` | Theme and layout |
 
-## Configuration
+## Team
 
-Read and edit the environment specific `config/app_local.php` and set up the
-`'Datasources'` and any other configuration relevant for your application.
-Other environment agnostic settings can be changed in `config/app.php`.
+| Member | Role |
+|---|---|
+| Farah Ain binti Mohd Padzli | Project Leader |
+| Puteri Nuryasmin Farhana binti Megat Mohd Zulkarnain | Developer and Database Designer |
+| Nur Nashreen Syazwiena binti Mohd Nasarudin | Systems Analyst and Tester |
+| Ahmad Raiyan Iman bin Azwan | Documentation Lead |
 
-## Layout
+## Disclaimer
 
-The app skeleton uses [Milligram](https://milligram.io/) (v1.3) minimalist CSS
-framework by default. You can, however, replace it with any other library or
-custom styles.
+MindEase is an academic project. The self-assessment is a screening tool, not a diagnosis. Anyone in danger should call **999** or contact Befrienders KL at **03-7627 2929** (24 hours).
