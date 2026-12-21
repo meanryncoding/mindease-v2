@@ -9,6 +9,8 @@
  * @var list<array{appointment: \App\Model\Entity\Appointment, waited: int, until: int, level: string, urgent: bool}> $requests
  * @var list<\App\Model\Entity\Notification> $studentUpdates
  * @var list<\App\Model\Entity\Referral> $referralsForMe
+ * @var array<string, array{sessions: int, requests: int, free: int}> $miniDays
+ * @var \DateTimeImmutable $miniMonth
  */
 $this->assign('title', __('Care overview'));
 
@@ -93,6 +95,17 @@ $todayRow = function (\App\Model\Entity\Appointment $a): string {
     .rf-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; margin-top: .8rem; }
     .rf-actions details { flex: 1 1 14rem; }
     .rf-actions summary { font-size: .82rem; cursor: pointer; color: var(--me-muted); padding: .35rem 0; }
+    .mini-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .2rem; text-align: center; }
+    .mini-cal .mh { font-size: .62rem; font-weight: 600; color: var(--me-muted); text-transform: uppercase; }
+    .mini-cal .md { border-radius: .45rem; padding: .25rem 0 .2rem; font-size: .76rem; color: var(--me-ink); }
+    .mini-cal .md.is-out { opacity: .35; }
+    .mini-cal .md.is-today { background: var(--me-brand-2); color: #fff; font-weight: 600; }
+    .mini-cal .dots { display: flex; justify-content: center; gap: 2px; height: 5px; margin-top: 2px; }
+    .mini-cal .dots i { width: 5px; height: 5px; border-radius: 50%; display: block; }
+    .mini-cal .d-s { background: #537568; } .mini-cal .d-r { background: #c9862b; } .mini-cal .d-f { background: #b9cdb4; }
+    .mini-cal .md.is-today .d-s { background: #fff; }
+    .mini-legend { display: flex; gap: .7rem; font-size: .68rem; color: var(--me-muted); }
+    .mini-legend i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: .25rem; vertical-align: 1px; }
 </style>
 
 <?php if ($referralsForMe) : ?>
@@ -212,6 +225,38 @@ $todayRow = function (\App\Model\Entity\Appointment $a): string {
 
     <div class="col-12 col-xl-5">
         <div class="d-grid gap-3">
+            <?php if (!empty($miniDays)) :
+                $todayKey = date('Y-m-d');
+                $miniLabel = (new \Cake\I18n\DateTime($miniMonth->format('Y-m-d')))->i18nFormat('MMMM y'); ?>
+                <section class="card-soft h-auto" aria-labelledby="mini-title">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="h6 fw-semibold mb-0" id="mini-title"><i class="bi bi-calendar3 me-2" aria-hidden="true"></i><?= h($miniLabel) ?></h2>
+                        <a class="small fw-medium text-decoration-none auth-link" href="<?= h($this->Url->build('/counselor/calendar')) ?>"><?= __('See full calendar') ?> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="mini-cal mb-2" aria-hidden="true">
+                        <?php foreach ([__('Mon'), __('Tue'), __('Wed'), __('Thu'), __('Fri'), __('Sat'), __('Sun')] as $dn) : ?>
+                            <span class="mh"><?= h(mb_substr($dn, 0, 1)) ?></span>
+                        <?php endforeach; ?>
+                        <?php foreach ($miniDays as $key => $c) :
+                            $isOut = substr($key, 0, 7) !== $miniMonth->format('Y-m'); ?>
+                            <span class="md<?= $isOut ? ' is-out' : '' ?><?= $key === $todayKey ? ' is-today' : '' ?>">
+                                <?= (int)substr($key, 8, 2) ?>
+                                <span class="dots">
+                                    <?php if ($c['sessions']) : ?><i class="d-s"></i><?php endif; ?>
+                                    <?php if ($c['requests']) : ?><i class="d-r"></i><?php endif; ?>
+                                    <?php if ($c['free']) : ?><i class="d-f"></i><?php endif; ?>
+                                </span>
+                            </span>
+                        <?php endforeach; ?>
+                    </div>
+                    <div class="mini-legend">
+                        <span><i class="d-s" style="background:#537568"></i><?= __('Confirmed') ?></span>
+                        <span><i style="background:#c9862b"></i><?= __('Request') ?></span>
+                        <span><i style="background:#b9cdb4"></i><?= __('Free') ?></span>
+                    </div>
+                </section>
+            <?php endif; ?>
+
             <section class="card-soft h-auto" aria-labelledby="today-title">
                 <h2 class="h6 fw-semibold mb-3" id="today-title"><?= __("Today's sessions") ?></h2>
                 <?php if ($todayList) : ?>

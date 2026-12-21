@@ -10,6 +10,7 @@ $path = rtrim($this->getRequest()->getPath(), '/') ?: '/';
 $items = [
     ['label' => __('Care overview'), 'url' => '/counselor', 'icon' => 'bi-house-heart', 'exact' => true],
     ['label' => __('Appointments'), 'url' => '/counselor/appointments', 'icon' => 'bi-calendar-week'],
+    ['label' => __('Calendar'), 'url' => '/counselor/calendar', 'icon' => 'bi-calendar3'],
     ['label' => __('Manage availability'), 'url' => '/counselor/availability', 'icon' => 'bi-calendar-plus'],
 ];
 ?>

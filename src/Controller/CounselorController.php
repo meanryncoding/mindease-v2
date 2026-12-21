@@ -112,7 +112,14 @@ class CounselorController extends CounselorBaseController
             ->all()
             ->toList();
 
+        // Small calendar of this month for the overview; the full one is on the Calendar page.
+        $first = (new \DateTimeImmutable('first day of this month'))->setTime(0, 0);
+        $gridStart = $first->modify('monday this week');
+        $gridEnd = $first->modify('last day of this month')->modify('sunday this week')->modify('+1 day');
+        $miniDays = $this->calendarDays($gridStart, $gridEnd);
+        $miniMonth = $first;
+
         $pendingCount = count($requests);
-        $this->set(compact('pendingCount', 'todaySessions', 'weekCount', 'requests', 'studentUpdates', 'referralsForMe'));
+        $this->set(compact('pendingCount', 'todaySessions', 'weekCount', 'requests', 'studentUpdates', 'referralsForMe', 'miniDays', 'miniMonth'));
     }
 }

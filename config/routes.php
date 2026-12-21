@@ -130,6 +130,7 @@ return function (RouteBuilder $routes): void {
 
         // Counselor availability
         $builder->connect('/counselor/availability', ['controller' => 'CounselorAvailability', 'action' => 'index']);
+        $builder->connect('/counselor/calendar', ['controller' => 'CounselorCalendar', 'action' => 'index']);
         $builder->connect('/counselor/availability/add', ['controller' => 'CounselorAvailability', 'action' => 'add']);
         $builder->connect('/counselor/availability/clear-day', ['controller' => 'CounselorAvailability', 'action' => 'clearDay']);
         $builder->connect('/counselor/availability/{id}/remove', ['controller' => 'CounselorAvailability', 'action' => 'remove'])

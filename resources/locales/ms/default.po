@@ -1749,3 +1749,70 @@ msgstr "Kaunselor baharu tidak lagi lapang pada masa ini. Permintaan anda kekal 
 
 msgid "Back to my sessions"
 msgstr "Kembali ke sesi saya"
+
+
+# Counselor calendar (December 2026)
+msgid "Calendar"
+msgstr "Kalendar"
+
+msgid "Your month at a glance. Choose a weekday to open its sessions."
+msgstr "Gambaran bulan anda. Pilih hari bekerja untuk membuka sesinya."
+
+msgid "Month navigation"
+msgstr "Navigasi bulan"
+
+msgid "Confirmed sessions this month"
+msgstr "Sesi disahkan bulan ini"
+
+msgid "Requests waiting for an answer"
+msgstr "Permintaan menunggu jawapan"
+
+msgid "Free times still open"
+msgstr "Masa lapang yang masih dibuka"
+
+msgid "Request"
+msgstr "Permintaan"
+
+msgid "Free"
+msgstr "Lapang"
+
+msgid "{0} confirmed, {1} requests, {2} free"
+msgstr "{0} disahkan, {1} permintaan, {2} lapang"
+
+msgid "{0} session"
+msgid_plural "{0} sessions"
+msgstr[0] "{0} sesi"
+msgstr[1] "{0} sesi"
+
+msgid "{0} request"
+msgid_plural "{0} requests"
+msgstr[0] "{0} permintaan"
+msgstr[1] "{0} permintaan"
+
+msgid "{0} free"
+msgstr "{0} lapang"
+
+msgid "See full calendar"
+msgstr "Lihat kalendar penuh"
+
+msgid "Mon"
+msgstr "Isn"
+
+msgid "Tue"
+msgstr "Sel"
+
+msgid "Wed"
+msgstr "Rab"
+
+msgid "Thu"
+msgstr "Kha"
+
+msgid "Fri"
+msgstr "Jum"
+
+msgid "Sat"
+msgstr "Sab"
+
+msgid "Sun"
+msgstr "Ahd"
+

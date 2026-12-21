@@ -574,3 +574,9 @@ html { font-size: 15px; }
     .auth-side { padding-top: .75rem; padding-bottom: .75rem; }
     .auth-form-body > p.text-muted { margin-bottom: .6rem !important; }
 }
+
+/* Attention colours: counts, "New" labels and unread items (December 2026) */
+.chip.chip-count, .chip.chip-alert { background: #D9644A !important; color: #fff !important; font-weight: 700; }
+.chip.chip-new { background: #FCE9E4; color: #B4462F; font-weight: 600; }
+.session-row.is-unread { border-left: 3px solid #D9644A; }
+[data-bs-theme="dark"] .chip.chip-new { background: rgba(217, 100, 74, .22); color: #f3b3a3; }
