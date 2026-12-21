@@ -75,6 +75,15 @@ class Notification extends Entity
             'proposal_declined' => __('{0} declined the new time: {1}.', $student, $when),
             'referral_offered' => __('{0} asked {1} to take your request.', $counselor, $other),
             'referral_withdrawn' => __('{0} will keep your request.', $counselor, $other),
+            'referral_moved' => __('{0} will now look after your request.', $counselor),
+            'referral_received' => __('{0} asked you to take the request from {1} on {2}.', $counselor, $student, $when),
+            'referral_accepted' => __('{0} agreed to take the request from {1} on {2}. Waiting for the student to agree.', $other, $student, $when),
+            'referral_consent' => __('{0} suggested that {1} looks after your request on {2}. Please tell us if you agree.', $counselor, $other, $when),
+            'referral_moved_in' => __('{0} agreed to move to you. Please confirm the session on {1}.', $student, $when),
+            'referral_completed' => __('{0} agreed to move to {1}.', $student, $other),
+            'referral_kept' => __('{0} chose to stay with you. Their request on {1} is yours again.', $student, $when),
+            'referral_not_needed' => __('{0} chose to stay with their counselor.', $student),
+            'referral_declined' => __('{0} declined your referral. The request from {1} is yours again.', $other, $student),
             default => '',
         };
     }

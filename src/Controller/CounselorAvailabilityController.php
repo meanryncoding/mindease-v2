@@ -12,20 +12,28 @@ use Throwable;
 /**
  * Counselors publish and remove their own bookable times.
  *
- * One row in counselor_availability is one slot of 50 minutes. Times that a student has booked
+ * One row in counselor_availability is one slot of 2 hours. Times that a student has booked
  * (or that were suggested to a student) are never removed here.
  */
 class CounselorAvailabilityController extends CounselorBaseController
 {
-    /** Length of one session. */
-    private const SLOT_MINUTES = 50;
+    /** Length of one session (2 hours). */
+    private const SLOT_MINUTES = 120;
 
-    /** Slots start every hour, which leaves a 10 minute break between sessions. */
-    private const SLOT_STEP_MINUTES = 60;
+    /** A new session starts when the last one ends. */
+    private const SLOT_STEP_MINUTES = 120;
+
+    /** Lunch break, Monday to Thursday: 1:00 PM to 2:00 PM (minutes after midnight). */
+    private const LUNCH_FROM_MINUTES = 13 * 60;
+    private const LUNCH_TO_MINUTES = 14 * 60;
+
+    /** Friday prayer break: 12:15 PM to 2:45 PM. */
+    private const FRIDAY_BREAK_FROM_MINUTES = 12 * 60 + 15;
+    private const FRIDAY_BREAK_TO_MINUTES = 14 * 60 + 45;
 
     /** Earliest start and latest end of the working day that can be offered (minutes after midnight). */
-    private const DAY_FROM_MINUTES = 7 * 60;
-    private const DAY_TO_MINUTES = 20 * 60;
+    private const DAY_FROM_MINUTES = 8 * 60;
+    private const DAY_TO_MINUTES = 17 * 60;
 
     /** Limits for one "add times" request. */
     private const MAX_RANGE_DAYS = 60;
@@ -175,7 +183,7 @@ class CounselorAvailabilityController extends CounselorBaseController
             return $this->fail(__('Please choose a start and end time.'));
         }
         if ($startMinutes < self::DAY_FROM_MINUTES || $endMinutes > self::DAY_TO_MINUTES) {
-            return $this->fail(__('Times must be between 7:00 AM and 8:00 PM.'));
+            return $this->fail(__('Times must be between 8:00 AM and 5:00 PM.'));
         }
         if ($startMinutes + self::SLOT_MINUTES > $endMinutes) {
             return $this->fail(__('The end time must leave room for a {0} minute session.', self::SLOT_MINUTES));
@@ -188,7 +196,17 @@ class CounselorAvailabilityController extends CounselorBaseController
             if (!in_array((int)$date->format('N'), $days, true)) {
                 continue;
             }
+            // Break of the day: Friday prayer on Fridays, lunch on other days.
+            $isFriday = (int)$date->format('N') === 5;
+            $breakFrom = $isFriday ? self::FRIDAY_BREAK_FROM_MINUTES : self::LUNCH_FROM_MINUTES;
+            $breakTo = $isFriday ? self::FRIDAY_BREAK_TO_MINUTES : self::LUNCH_TO_MINUTES;
+
             for ($m = $startMinutes; $m + self::SLOT_MINUTES <= $endMinutes; $m += self::SLOT_STEP_MINUTES) {
+                // A session that would run into the break starts after the break instead.
+                if ($m < $breakTo && $m + self::SLOT_MINUTES > $breakFrom) {
+                    $m = $breakTo - self::SLOT_STEP_MINUTES;
+                    continue;
+                }
                 $start = $date->setTime(intdiv($m, 60), $m % 60);
                 if ($start <= $now) {
                     continue; // never create a time that has already passed

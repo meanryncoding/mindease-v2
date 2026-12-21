@@ -787,9 +787,6 @@ msgstr "Kaunselor anda mencadangkan masa baharu"
 msgid "Accept new time"
 msgstr "Terima masa baharu"
 
-msgid "Decline"
-msgstr "Tolak"
-
 msgid "Decline this new time?"
 msgstr "Tolak masa baharu ini?"
 
@@ -1569,3 +1566,186 @@ msgstr "Kata laluan semasa anda tidak betul."
 msgid "Your password could not be changed. Please try again."
 msgstr "Kata laluan anda tidak dapat ditukar. Sila cuba lagi."
 
+msgid "Times must be between 8:00 AM and 5:00 PM."
+msgstr "Masa mesti antara 8:00 pagi dan 5:00 petang."
+
+msgid "Each session lasts 2 hours. Lunch break is 1:00 PM to 2:00 PM, and 12:15 PM to 2:45 PM on Fridays."
+msgstr "Setiap sesi 2 jam. Rehat tengah hari 1:00 hingga 2:00 petang, dan 12:15 hingga 2:45 petang pada hari Jumaat."
+
+msgid "Online session · 2 hours"
+msgstr "Sesi dalam talian · 2 jam"
+
+msgid "In-person session · 2 hours"
+msgstr "Sesi bersemuka · 2 jam"
+
+
+# Confirming online sessions and student contact details (December 2026)
+msgid "Please add the video link for this online session."
+msgstr "Sila masukkan pautan video untuk sesi dalam talian ini."
+
+msgid "Student details"
+msgstr "Maklumat pelajar"
+
+msgid "Join video call"
+msgstr "Sertai panggilan video"
+
+
+
+# Process 6.0: referral notice, accept and decline (December 2026)
+msgid "A colleague referred a request to you"
+msgstr "Rakan sekerja merujuk satu permintaan kepada anda"
+
+msgid "Your referral was accepted"
+msgstr "Rujukan anda telah diterima"
+
+msgid "Your referral was declined"
+msgstr "Rujukan anda telah ditolak"
+
+msgid "Your request has a new counselor"
+msgstr "Permintaan anda kini dikendalikan oleh kaunselor baharu"
+
+msgid "{0} will now look after your request."
+msgstr "{0} akan mengendalikan permintaan anda sekarang."
+
+msgid "{0} asked you to take the request from {1} on {2}."
+msgstr "{0} meminta anda mengambil alih permintaan {1} pada {2}."
+
+msgid "{0} took over the request from {1} on {2}."
+msgstr "{0} telah mengambil alih permintaan {1} pada {2}."
+
+msgid "{0} declined your referral. The request from {1} is yours again."
+msgstr "{0} menolak rujukan anda. Permintaan {1} kembali kepada anda."
+
+msgid "You already have a session at this time, so you cannot take this request."
+msgstr "Anda sudah ada sesi pada masa ini, jadi anda tidak boleh mengambil permintaan ini."
+
+msgid "This request was changed meanwhile. It can no longer be taken."
+msgstr "Permintaan ini telah berubah. Ia tidak lagi boleh diambil."
+
+msgid "You took over the request. Please confirm it or suggest another time."
+msgstr "Anda telah mengambil alih permintaan ini. Sila sahkan atau cadangkan masa lain."
+
+msgid "You declined the referral. The request went back to {0}."
+msgstr "Anda telah menolak rujukan ini. Permintaan dikembalikan kepada {0}."
+
+msgid "This referral has already been answered or withdrawn."
+msgstr "Rujukan ini telah dijawab atau ditarik balik."
+
+msgid "Referrals for you"
+msgstr "Rujukan untuk anda"
+
+msgid "A colleague asked you to take these requests. If you accept, the request moves to you and you can then confirm it."
+msgstr "Rakan sekerja meminta anda mengambil permintaan ini. Jika anda terima, permintaan berpindah kepada anda dan anda boleh mengesahkannya."
+
+msgid "From {0}"
+msgstr "Daripada {0}"
+
+msgid "Why your colleague suggests you"
+msgstr "Sebab rakan sekerja mencadangkan anda"
+
+msgid "Accept"
+msgstr "Terima"
+
+msgid "Decline"
+msgstr "Tolak"
+
+msgid "Note to {0} (optional)"
+msgstr "Nota kepada {0} (pilihan)"
+
+msgid "Send: decline referral"
+msgstr "Hantar: tolak rujukan"
+
+
+# Process 6.0: the student agrees to the new counselor (December 2026)
+msgid "Waiting for the student"
+msgstr "Menunggu persetujuan pelajar"
+
+msgid "Student kept their counselor"
+msgstr "Pelajar kekal dengan kaunselor asal"
+
+msgid "Please confirm your new counselor"
+msgstr "Sila sahkan kaunselor baharu anda"
+
+msgid "A referred request is now yours"
+msgstr "Permintaan yang dirujuk kini milik anda"
+
+msgid "The student agreed to the referral"
+msgstr "Pelajar bersetuju dengan rujukan"
+
+msgid "The student chose to stay with you"
+msgstr "Pelajar memilih untuk kekal dengan anda"
+
+msgid "The student stayed with their counselor"
+msgstr "Pelajar kekal dengan kaunselor asalnya"
+
+msgid "{0} agreed to take the request from {1} on {2}. Waiting for the student to agree."
+msgstr "{0} bersetuju mengambil permintaan {1} pada {2}. Menunggu persetujuan pelajar."
+
+msgid "{0} suggested that {1} looks after your request on {2}. Please tell us if you agree."
+msgstr "{0} mencadangkan {1} mengendalikan permintaan anda pada {2}. Sila maklumkan sama ada anda setuju."
+
+msgid "{0} agreed to move to you. Please confirm the session on {1}."
+msgstr "{0} bersetuju berpindah kepada anda. Sila sahkan sesi pada {1}."
+
+msgid "{0} agreed to move to {1}."
+msgstr "{0} bersetuju berpindah kepada {1}."
+
+msgid "{0} chose to stay with you. Their request on {1} is yours again."
+msgstr "{0} memilih untuk kekal dengan anda. Permintaannya pada {1} kembali kepada anda."
+
+msgid "{0} chose to stay with their counselor."
+msgstr "{0} memilih untuk kekal dengan kaunselor asalnya."
+
+msgid "Thank you. {0} has been asked to agree. You will be told when they answer."
+msgstr "Terima kasih. {0} telah diminta untuk bersetuju. Anda akan dimaklumkan apabila mereka menjawab."
+
+msgid "A colleague asked you to take these requests. If you accept, the student is asked to agree. The request moves to you only after the student agrees."
+msgstr "Rakan sekerja meminta anda mengambil permintaan ini. Jika anda terima, pelajar akan diminta bersetuju. Permintaan hanya berpindah kepada anda selepas pelajar bersetuju."
+
+msgid "Accept and ask the student"
+msgstr "Terima dan minta persetujuan pelajar"
+
+msgid "Your new counselor"
+msgstr "Kaunselor baharu anda"
+
+msgid "{0} suggested that another counselor looks after your request. You decide."
+msgstr "{0} mencadangkan kaunselor lain mengendalikan permintaan anda. Anda yang tentukan."
+
+msgid "Current counselor"
+msgstr "Kaunselor semasa"
+
+msgid "Suggested counselor"
+msgstr "Kaunselor yang dicadangkan"
+
+msgid "Your session"
+msgstr "Sesi anda"
+
+msgid "Message from {0}"
+msgstr "Mesej daripada {0}"
+
+msgid "If you agree, {0} will look after your request at the same time. If you prefer, you can stay with {1}."
+msgstr "Jika anda setuju, {0} akan mengendalikan permintaan anda pada masa yang sama. Jika anda mahu, anda boleh kekal dengan {1}."
+
+msgid "Agree, move to {0}"
+msgstr "Setuju, pindah kepada {0}"
+
+msgid "Stay with {0}"
+msgstr "Kekal dengan {0}"
+
+msgid "Done. {0} now looks after your request and will confirm your session."
+msgstr "Selesai. {0} kini mengendalikan permintaan anda dan akan mengesahkan sesi anda."
+
+msgid "Done. You are staying with {0}."
+msgstr "Selesai. Anda kekal dengan {0}."
+
+msgid "This suggestion is no longer open. Your request stays with your current counselor."
+msgstr "Cadangan ini tidak lagi dibuka. Permintaan anda kekal dengan kaunselor semasa."
+
+msgid "This suggestion is no longer open."
+msgstr "Cadangan ini tidak lagi dibuka."
+
+msgid "The new counselor is no longer free at this time. Your request stays with your current counselor."
+msgstr "Kaunselor baharu tidak lagi lapang pada masa ini. Permintaan anda kekal dengan kaunselor semasa."
+
+msgid "Back to my sessions"
+msgstr "Kembali ke sesi saya"

@@ -185,6 +185,11 @@ class CounselorAppointmentsController extends CounselorBaseController
         }
 
         $link = trim((string)$this->request->getData('meeting_link'));
+        if ($appointment->mode === 'online' && $link === '') {
+            $this->notice('error', __('Please add the video link for this online session.'));
+
+            return $this->redirect($this->pageUrl($appointment));
+        }
         if ($link !== '' && !$this->isWebLink($link)) {
             $this->notice('error', __('Please enter a valid link that starts with https://'));
 
@@ -361,7 +366,7 @@ class CounselorAppointmentsController extends CounselorBaseController
     private function hasOpenReferral(Appointment $appointment): bool
     {
         return $this->fetchTable('Referrals')->find()
-            ->where(['appointment_id' => $appointment->id, 'status' => ReferralStatus::Pending->value])
+            ->where(['appointment_id' => $appointment->id, 'status IN' => ReferralStatus::openValues()])
             ->count() > 0;
     }
 

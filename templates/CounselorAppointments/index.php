@@ -26,8 +26,8 @@ $this->assign('title', __('Appointments'));
 
 $requestList = is_array($requests) ? $requests : iterator_to_array($requests, false);
 $apptUrl = fn(int $id): string => $this->Url->build('/counselor/appointments?appt=' . $id);
-$dayUrl = fn(string $date): string => $this->Url->build('/counselor/appointments?' . http_build_query(['week' => $weekKey, 'day' => $date]));
-$weekUrl = fn(string $date): string => $this->Url->build('/counselor/appointments?' . http_build_query(['week' => $date]));
+$dayUrl = fn(string $date): string => $this->Url->build('/counselor/appointments?' . http_build_query(['week' => $weekKey, 'day' => $date]), ['escape' => false]);
+$weekUrl = fn(string $date): string => $this->Url->build('/counselor/appointments?' . http_build_query(['week' => $date]), ['escape' => false]);
 $timeRange = static function (\App\Model\Entity\Appointment $a): string {
     $end = (clone $a->requested_start)->modify('+' . (int)$a->duration_minutes . ' minutes');
 
@@ -35,6 +35,34 @@ $timeRange = static function (\App\Model\Entity\Appointment $a): string {
 };
 $dayTitle = (new DateTime($day))->i18nFormat('EEEE, dd MMMM y');
 ?>
+
+<style>
+    .ad-head { display: flex; align-items: center; gap: .75rem; }
+    .ad-avatar {
+        width: 2.6rem; height: 2.6rem; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+        background: var(--me-lavender); color: var(--me-accent); font-weight: 600; font-size: .85rem;
+    }
+    .ad-facts { display: grid; gap: .6rem; }
+    .ad-fact { display: flex; gap: .7rem; align-items: flex-start; }
+    .ad-fact > i {
+        width: 2rem; height: 2rem; border-radius: .55rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+        background: var(--me-hover); color: var(--me-accent); font-size: .9rem;
+    }
+    .ad-label { display: block; font-size: .66rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--me-muted); }
+    .ad-sub { display: block; font-size: .82rem; color: var(--me-muted); }
+    .ad-box { border: 1px solid var(--me-border); border-radius: .75rem; padding: .8rem .9rem; background: var(--me-surface-alt); }
+    .ad-box-title { font-size: .78rem; font-weight: 600; color: var(--me-ink); margin-bottom: .5rem; }
+    .ad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .9rem; }
+    .ad-grid dt { font-size: .66rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--me-muted); }
+    .ad-grid dd { margin: 0; font-size: .84rem; }
+    .ad-email {
+        display: inline-flex; align-items: center; font-size: .82rem; text-decoration: none; color: var(--me-accent);
+        border: 1px solid var(--me-border); border-radius: 999px; padding: .2rem .7rem; background: var(--me-surface);
+    }
+    .ad-email:hover { border-color: var(--me-lavender-strong); }
+    .ad-quote { font-size: .86rem; border-left: 3px solid var(--me-lavender-strong); padding-left: .65rem; }
+    .ad-note { border-radius: .75rem; padding: .75rem .9rem; background: var(--me-lavender); font-size: .86rem; }
+</style>
 
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
     <div>
@@ -129,41 +157,92 @@ $dayTitle = (new DateTime($day))->i18nFormat('EEEE, dd MMMM y');
             $isOnline = $a->mode === 'online';
             $referralOpen = $referral !== null && $referral->status->isOpen();
             $base = '/counselor/appointments/' . $a->id; ?>
-            <section class="card-soft h-auto" aria-labelledby="detail-title">
-                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                    <div>
+            <?php
+            $words = preg_split('/\s+/', trim((string)$a->student->name)) ?: [];
+            $studentInitials = strtoupper(substr($words[0] ?? '', 0, 1) . substr($words[1] ?? '', 0, 1));
+            ?>
+            <section class="card-soft h-auto ad-panel" aria-labelledby="detail-title">
+                <div class="ad-head mb-3">
+                    <span class="ad-avatar" aria-hidden="true"><?= h($studentInitials) ?></span>
+                    <div class="flex-grow-1" style="min-width: 0;">
                         <div class="eyebrow text-uppercase"><?= __('Appointment details') ?></div>
                         <h2 class="h5 fw-semibold mb-0" id="detail-title"><?= h((string)$a->student->name) ?></h2>
                     </div>
                     <span class="<?= h($a->status->chipClass()) ?>"><?= h($a->status->label()) ?></span>
                 </div>
 
-                <dl class="summary-list mb-3">
-                    <dt><?= __('When') ?></dt>
-                    <dd><?= h($a->requested_start->i18nFormat('EEEE, dd MMMM y')) ?><br><?= h($timeRange($a)) ?> MYT</dd>
-                    <dt><?= __('Format') ?></dt>
-                    <dd><?= h($a->modeLabel()) ?></dd>
+                <div class="ad-facts mb-3">
+                    <div class="ad-fact">
+                        <i class="bi bi-calendar-event" aria-hidden="true"></i>
+                        <div>
+                            <span class="ad-label"><?= __('When') ?></span>
+                            <span class="d-block fw-medium"><?= h($a->requested_start->i18nFormat('EEEE, dd MMMM y')) ?></span>
+                            <span class="ad-sub"><?= h($timeRange($a)) ?> MYT</span>
+                        </div>
+                    </div>
+                    <div class="ad-fact">
+                        <i class="bi bi-<?= $isOnline ? 'camera-video' : 'geo-alt' ?>" aria-hidden="true"></i>
+                        <div>
+                            <span class="ad-label"><?= __('Format') ?></span>
+                            <span class="d-block fw-medium"><?= h($a->modeLabel()) ?></span>
+                        </div>
+                    </div>
                     <?php if ($a->status === AppointmentStatus::RescheduleProposed && $a->proposed_start) : ?>
-                        <dt><?= __('Proposed new time') ?></dt>
-                        <dd><?= h($a->proposed_start->i18nFormat('EEEE, dd MMMM y · h:mm a')) ?></dd>
+                        <div class="ad-fact">
+                            <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                            <div>
+                                <span class="ad-label"><?= __('Proposed new time') ?></span>
+                                <span class="d-block fw-medium"><?= h($a->proposed_start->i18nFormat('EEEE, dd MMMM y · h:mm a')) ?></span>
+                            </div>
+                        </div>
                     <?php endif; ?>
-                    <dt><?= __('Reference') ?></dt>
-                    <dd><?= h($a->reference) ?></dd>
-                    <dt><?= __('Message from the student') ?></dt>
-                    <dd><?= $a->message ? nl2br(h($a->message)) : '<span class="text-muted">' . h(__('No message.')) . '</span>' ?></dd>
+                    <div class="ad-fact">
+                        <i class="bi bi-hash" aria-hidden="true"></i>
+                        <div>
+                            <span class="ad-label"><?= __('Reference') ?></span>
+                            <span class="d-block fw-medium"><?= h($a->reference) ?></span>
+                        </div>
+                    </div>
+                </div>
+
+                <?php if ($a->status === AppointmentStatus::Approved && $isOnline && $a->meeting_link) : ?>
+                    <a class="btn btn-me w-100 mb-3" href="<?= h($a->meeting_link) ?>" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-camera-video me-2" aria-hidden="true"></i><?= __('Join video call') ?>
+                    </a>
+                <?php endif; ?>
+
+                <div class="ad-box mb-3">
+                    <div class="ad-box-title"><i class="bi bi-person-vcard me-2" aria-hidden="true"></i><?= __('Student details') ?></div>
+                    <dl class="ad-grid mb-2">
+                        <div><dt><?= __('Student ID') ?></dt><dd><?= h((string)$a->student->student_id) ?: '-' ?></dd></div>
+                        <div><dt><?= __('Year of study') ?></dt><dd><?= $a->student->year_of_study ? h(__('Year {0}', $a->student->year_of_study)) : '-' ?></dd></div>
+                        <div><dt><?= __('Faculty') ?></dt><dd><?= h((string)$a->student->faculty) ?: '-' ?></dd></div>
+                        <div><dt><?= __('Program') ?></dt><dd><?= h((string)$a->student->program) ?: '-' ?></dd></div>
+                    </dl>
+                    <a class="ad-email" href="mailto:<?= h((string)$a->student->email) ?>"><i class="bi bi-envelope me-2" aria-hidden="true"></i><?= h((string)$a->student->email) ?></a>
+                </div>
+
+                <div class="ad-box mb-3">
+                    <div class="ad-box-title"><i class="bi bi-chat-left-text me-2" aria-hidden="true"></i><?= __('Message from the student') ?></div>
+                    <p class="ad-quote mb-0"><?= $a->message ? nl2br(h($a->message)) : '<span class="text-muted">' . h(__('No message.')) . '</span>' ?></p>
                     <?php if ($a->access_needs) : ?>
-                        <dt><?= __('Access needs') ?></dt>
-                        <dd><?= nl2br(h($a->access_needs)) ?></dd>
+                        <div class="ad-box-title mt-3"><i class="bi bi-universal-access me-2" aria-hidden="true"></i><?= __('Access needs') ?></div>
+                        <p class="ad-quote mb-0"><?= nl2br(h($a->access_needs)) ?></p>
                     <?php endif; ?>
-                    <?php if ($a->status === AppointmentStatus::Approved && $isOnline && $a->meeting_link) : ?>
-                        <dt><?= __('Video link') ?></dt>
-                        <dd><a href="<?= h($a->meeting_link) ?>" target="_blank" rel="noopener noreferrer"><?= h($a->meeting_link) ?></a></dd>
-                    <?php endif; ?>
-                    <?php if ($a->decision_note) : ?>
-                        <dt><?= __('Your note to the student') ?></dt>
-                        <dd><?= nl2br(h($a->decision_note)) ?></dd>
-                    <?php endif; ?>
-                </dl>
+                </div>
+
+                <?php if ($a->decision_note || ($a->status === AppointmentStatus::Approved && $isOnline && $a->meeting_link)) : ?>
+                    <div class="ad-note mb-3">
+                        <?php if ($a->status === AppointmentStatus::Approved && $isOnline && $a->meeting_link) : ?>
+                            <span class="ad-label"><?= __('Video link') ?></span>
+                            <a class="d-block text-break mb-2" href="<?= h($a->meeting_link) ?>" target="_blank" rel="noopener noreferrer"><?= h($a->meeting_link) ?></a>
+                        <?php endif; ?>
+                        <?php if ($a->decision_note) : ?>
+                            <span class="ad-label"><?= __('Your note to the student') ?></span>
+                            <span class="d-block"><?= nl2br(h($a->decision_note)) ?></span>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
 
                 <?php if ($a->status === AppointmentStatus::Cancelled) : ?>
                     <div class="alert alert-secondary py-2 small" role="status"><?= __('This appointment was cancelled. The time is free again for other students.') ?></div>
@@ -184,8 +263,8 @@ $dayTitle = (new DateTime($day))->i18nFormat('EEEE, dd MMMM y');
                         <?= $this->Form->create(null, ['url' => $base . '/confirm', 'class' => 'mb-3']) ?>
                             <h3 class="h6 fw-semibold"><?= __('Confirm this session') ?></h3>
                             <?php if ($isOnline) : ?>
-                                <label class="form-label small fw-medium" for="meeting_link"><?= __('Video link (optional)') ?></label>
-                                <input type="url" class="form-control mb-2" id="meeting_link" name="meeting_link" maxlength="255" placeholder="https://">
+                                <label class="form-label small fw-medium" for="meeting_link"><?= __('Video link') ?></label>
+                                <input type="url" class="form-control mb-2" id="meeting_link" name="meeting_link" maxlength="255" placeholder="https://meet.google.com/..." required>
                             <?php endif; ?>
                             <label class="form-label small fw-medium" for="confirm_note">
                                 <?= $isOnline ? __('Note to the student (optional)') : __('Room and note to the student (optional)') ?>

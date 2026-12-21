@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Model\Enum\AppointmentStatus;
+use App\Model\Enum\ReferralStatus;
 use Cake\I18n\DateTime;
 
 /**
@@ -99,7 +100,19 @@ class CounselorController extends CounselorBaseController
             }
         }
 
+        // Referrals sent to me by colleagues that I have not answered yet (process 6.0).
+        $referralsForMe = $this->fetchTable('Referrals')->find()
+            ->contain(['Students', 'FromCounselors', 'Appointments'])
+            ->where([
+                'Referrals.to_counselor_id' => $me,
+                'Referrals.status' => ReferralStatus::Pending->value,
+                'Appointments.requested_start >' => $now,
+            ])
+            ->orderBy(['Appointments.requested_start' => 'ASC'])
+            ->all()
+            ->toList();
+
         $pendingCount = count($requests);
-        $this->set(compact('pendingCount', 'todaySessions', 'weekCount', 'requests', 'studentUpdates'));
+        $this->set(compact('pendingCount', 'todaySessions', 'weekCount', 'requests', 'studentUpdates', 'referralsForMe'));
     }
 }

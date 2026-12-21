@@ -46,8 +46,8 @@ $config = [
         'needTime' => __('Select a time'),
         'whereOnline' => __('Online · Private video session'),
         'whereInPerson' => __('In person · {0}', \App\Model\Entity\Appointment::inPersonLocation()),
-        'chipOnline' => __('Online session · 50 minutes'),
-        'chipInPerson' => __('In-person session · 50 minutes'),
+        'chipOnline' => __('Online session · 2 hours'),
+        'chipInPerson' => __('In-person session · 2 hours'),
     ],
 ];
 $mode = $appointment->mode === 'in_person' ? 'in_person' : 'online';
@@ -105,7 +105,7 @@ $counselorCount = count($counselors instanceof \Cake\Collection\CollectionInterf
                     </div>
                     <div class="col-md-5">
                         <div class="fw-semibold mb-1" id="slotHeading" aria-live="polite"></div>
-                        <span class="chip" id="modeChip"><?= __('Online session · 50 minutes') ?></span>
+                        <span class="chip" id="modeChip"><?= __('Online session · 2 hours') ?></span>
                         <div class="slot-grid mt-2" id="slotGrid"></div>
                         <p class="small text-muted mt-3 mb-0" id="noteOnline"><?= __('Your video link will appear in your appointment details after your counselor confirms.') ?></p>
                         <p class="small text-muted mt-3 mb-0" id="noteInPerson" hidden><?= __('Your counselor will confirm the room before your session.') ?></p>

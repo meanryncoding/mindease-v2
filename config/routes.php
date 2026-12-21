@@ -64,6 +64,15 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/student/results', ['controller' => 'Dashboard', 'action' => 'results']);
         $builder->connect('/student/support', ['controller' => 'Dashboard', 'action' => 'support']);
         $builder->connect('/student/breathing', ['controller' => 'Dashboard', 'action' => 'breathing']);
+        $builder->connect('/student/referrals/{id}', ['controller' => 'StudentReferrals', 'action' => 'view'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '\\d+']);
+        $builder->connect('/student/referrals/{id}/agree', ['controller' => 'StudentReferrals', 'action' => 'agree'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '\\d+']);
+        $builder->connect('/student/referrals/{id}/keep', ['controller' => 'StudentReferrals', 'action' => 'keep'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '\\d+']);
         // Student wellness assessment
         $builder->connect('/student/assessment', ['controller' => 'Assessments', 'action' => 'take']);
         $builder->connect('/student/assessment/{id}', ['controller' => 'Assessments', 'action' => 'result'])
@@ -110,6 +119,12 @@ return function (RouteBuilder $routes): void {
             ->setPass(['id'])
             ->setPatterns(['id' => '\\d+']);
         $builder->connect('/counselor/referrals/{id}/withdraw', ['controller' => 'CounselorReferrals', 'action' => 'withdraw'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '\\d+']);
+        $builder->connect('/counselor/referrals/{id}/accept', ['controller' => 'CounselorReferrals', 'action' => 'accept'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '\\d+']);
+        $builder->connect('/counselor/referrals/{id}/decline', ['controller' => 'CounselorReferrals', 'action' => 'decline'])
             ->setPass(['id'])
             ->setPatterns(['id' => '\\d+']);
 

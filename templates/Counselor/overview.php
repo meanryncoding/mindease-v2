@@ -8,6 +8,7 @@
  * @var iterable<\App\Model\Entity\Appointment> $todaySessions
  * @var list<array{appointment: \App\Model\Entity\Appointment, waited: int, until: int, level: string, urgent: bool}> $requests
  * @var list<\App\Model\Entity\Notification> $studentUpdates
+ * @var list<\App\Model\Entity\Referral> $referralsForMe
  */
 $this->assign('title', __('Care overview'));
 
@@ -16,6 +17,7 @@ $nameParts = preg_split('/\s+/', trim($fullName)) ?: [];
 $firstName = $nameParts[0] ?? '';
 
 $todayList = is_array($todaySessions) ? $todaySessions : iterator_to_array($todaySessions, false);
+$referralsForMe = $referralsForMe ?? [];
 $attentionCount = count($requests) + count($studentUpdates);
 
 // Chip text for each kind of student update.
@@ -82,6 +84,67 @@ $todayRow = function (\App\Model\Entity\Appointment $a): string {
         </div>
     </div>
 </div>
+
+<style>
+    .rf-card { border: 1px solid var(--me-lavender-strong); background: var(--me-surface); border-radius: .8rem; padding: .9rem 1rem; }
+    .rf-meta { font-size: .8rem; color: var(--me-muted); }
+    .rf-label { display: block; font-size: .64rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--me-muted); margin-top: .6rem; }
+    .rf-quote { font-size: .85rem; border-left: 3px solid var(--me-lavender-strong); padding-left: .6rem; margin: .15rem 0 0; }
+    .rf-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; margin-top: .8rem; }
+    .rf-actions details { flex: 1 1 14rem; }
+    .rf-actions summary { font-size: .82rem; cursor: pointer; color: var(--me-muted); padding: .35rem 0; }
+</style>
+
+<?php if ($referralsForMe) : ?>
+    <section class="card-soft h-auto mb-3" id="referrals" aria-labelledby="ref-title" style="border-color: var(--me-lavender-strong);">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <h2 class="h6 fw-semibold mb-0" id="ref-title"><i class="bi bi-arrow-left-right me-2" aria-hidden="true"></i><?= __('Referrals for you') ?></h2>
+            <span class="chip chip-alert"><?= count($referralsForMe) ?></span>
+        </div>
+        <p class="small text-muted mb-3"><?= __('A colleague asked you to take these requests. If you accept, the student is asked to agree. The request moves to you only after the student agrees.') ?></p>
+        <div class="d-grid gap-2">
+            <?php foreach ($referralsForMe as $r) :
+                $ra = $r->appointment; ?>
+                <article class="rf-card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <strong class="d-block"><?= h((string)$r->student->name) ?></strong>
+                            <span class="rf-meta">
+                                <?= h($ra->requested_start->i18nFormat('EEE, dd MMM') . ' · ' . $ra->requested_start->i18nFormat('h:mm a')) ?> · <?= h($ra->modeLabel()) ?>
+                            </span>
+                        </div>
+                        <span class="chip"><?= h(__('From {0}', (string)$r->from_counselor->name)) ?></span>
+                    </div>
+
+                    <span class="rf-label"><?= __('Why your colleague suggests you') ?></span>
+                    <p class="rf-quote"><?= nl2br(h((string)$r->reason)) ?></p>
+
+                    <span class="rf-label"><?= __('Message from the student') ?></span>
+                    <p class="rf-quote"><?= $ra->message ? nl2br(h((string)$ra->message)) : '<span class="text-muted">' . h(__('No message.')) . '</span>' ?></p>
+
+                    <div class="rf-actions">
+                        <details open>
+                            <summary><?= __('Accept') ?></summary>
+                            <?= $this->Form->create(null, ['url' => '/counselor/referrals/' . (int)$r->id . '/accept', 'class' => 'mt-1']) ?>
+                                <label class="form-label small fw-medium" for="accept-<?= (int)$r->id ?>"><?= __('Note to the student (optional)') ?></label>
+                                <textarea class="form-control mb-2" id="accept-<?= (int)$r->id ?>" name="counselor_note" rows="2" maxlength="500"></textarea>
+                                <button type="submit" class="btn btn-me btn-sm w-100"><i class="bi bi-check2 me-1" aria-hidden="true"></i><?= __('Accept and ask the student') ?></button>
+                            <?= $this->Form->end() ?>
+                        </details>
+                        <details>
+                            <summary><?= __('Decline') ?></summary>
+                            <?= $this->Form->create(null, ['url' => '/counselor/referrals/' . (int)$r->id . '/decline', 'class' => 'mt-1']) ?>
+                                <label class="form-label small fw-medium" for="decline-<?= (int)$r->id ?>"><?= h(__('Note to {0} (optional)', (string)$r->from_counselor->name)) ?></label>
+                                <textarea class="form-control mb-2" id="decline-<?= (int)$r->id ?>" name="counselor_note" rows="2" maxlength="500"></textarea>
+                                <button type="submit" class="btn btn-outline-secondary btn-sm w-100"><?= __('Send: decline referral') ?></button>
+                            <?= $this->Form->end() ?>
+                        </details>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </section>
+<?php endif; ?>
 
 <div class="row g-3">
     <div class="col-12 col-xl-7">

@@ -121,7 +121,7 @@ $weekdayOptions = [
     <div class="col-12 col-xl-5">
         <section class="card-soft h-auto" aria-labelledby="add-title">
             <h2 class="h6 fw-semibold mb-1" id="add-title"><?= __('Add open times') ?></h2>
-            <p class="small text-muted"><?= __('Sessions last 50 minutes and start every hour. For example, 9:00 AM to 12:00 PM gives 9:00, 10:00 and 11:00.') ?></p>
+            <p class="small text-muted"><?= __('Each session lasts 2 hours. Lunch break is 1:00 PM to 2:00 PM, and 12:15 PM to 2:45 PM on Fridays.') ?></p>
 
             <?= $this->Form->create(null, ['url' => '/counselor/availability/add']) ?>
                 <div class="row g-2 mb-3">
@@ -158,7 +158,7 @@ $weekdayOptions = [
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100"><?= __('Add times') ?></button>
+                <button type="submit" class="btn btn-me w-100"><?= __('Add times') ?></button>
             <?= $this->Form->end() ?>
 
             <p class="small text-muted mt-3 mb-0"><?= __('Times you already have are skipped, and times that have passed are never added.') ?></p>
