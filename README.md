@@ -6,6 +6,12 @@ Built for **IMS611 – System Analysis and Design in Information Management**, F
 
 ![Sign-in page](docs/screenshots/login.jpg)
 
+
+## Video guide
+https://github.com/user-attachments/assets/8b325729-96b3-4673-8f0b-14c48e8422b6
+
+
+
 ## Features
 
 ### Student workspace
